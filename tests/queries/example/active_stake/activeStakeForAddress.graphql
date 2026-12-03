@@ -2,7 +2,11 @@ query activeStakeForAddress (
     $limit: Int!
     $where: ActiveStake_bool_exp
 ) {
-    activeStake (limit: $limit, where: $where) {
+    activeStake (
+        limit: $limit
+        where: $where
+        order_by: { epochNo: asc }
+    ) {
         address
         amount
         epoch {
