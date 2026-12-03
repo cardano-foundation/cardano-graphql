@@ -1,0 +1,46 @@
+{
+  "anchor_block": null,
+  "description": "Batch asset lookup by assetId list.",
+  "expected": {
+    "data": {
+      "assets": [
+        {
+          "assetId": "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc056594649",
+          "assetName": "56594649",
+          "decimals": 6,
+          "fingerprint": "asset1fdh56sslz3k6k00syzl0x9hcc73flgtplx2cez",
+          "name": "VYFI",
+          "policyId": "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc0"
+        },
+        {
+          "assetId": "1f9129d591f82b5d6a764b74f9826d01523b57ed5303d692c5e5683d544245415354",
+          "assetName": "544245415354",
+          "decimals": 6,
+          "fingerprint": "asset1zh352qh8zqnrt0av8zjqgvtyu02skv56acwp3q",
+          "name": "TestNetELON666",
+          "policyId": "1f9129d591f82b5d6a764b74f9826d01523b57ed5303d692c5e5683d"
+        },
+        {
+          "assetId": "34250edd1e9836f5378702fbf9416b709bc140e04f668cc3552085184154414441636f696e",
+          "assetName": "4154414441636f696e",
+          "decimals": 2,
+          "fingerprint": "asset1ee0u29k4xwauf0r7w8g30klgraxw0y4rz2t7xs",
+          "name": "ATADA Coin",
+          "policyId": "34250edd1e9836f5378702fbf9416b709bc140e04f668cc355208518"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/multipleAssets.graphql",
+  "test_name": "fb_multipleAssets_preprod",
+  "variables": {
+    "assetIds": [
+      "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc056594649",
+      "1f9129d591f82b5d6a764b74f9826d01523b57ed5303d692c5e5683d544245415354",
+      "34250edd1e9836f5378702fbf9416b709bc140e04f668cc3552085184154414441636f696e"
+    ]
+  }
+}

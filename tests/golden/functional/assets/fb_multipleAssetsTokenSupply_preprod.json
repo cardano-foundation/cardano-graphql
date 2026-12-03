@@ -1,0 +1,52 @@
+{
+  "anchor_block": null,
+  "description": "Batch total minted supply via tokenMints aggregate.",
+  "expected": {
+    "data": {
+      "assets": [
+        {
+          "assetId": "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc056594649",
+          "tokenMints_aggregate": {
+            "aggregate": {
+              "sum": {
+                "quantity": "450000000000000"
+              }
+            }
+          }
+        },
+        {
+          "assetId": "1f9129d591f82b5d6a764b74f9826d01523b57ed5303d692c5e5683d544245415354",
+          "tokenMints_aggregate": {
+            "aggregate": {
+              "sum": {
+                "quantity": "666666000000"
+              }
+            }
+          }
+        },
+        {
+          "assetId": "34250edd1e9836f5378702fbf9416b709bc140e04f668cc3552085184154414441636f696e",
+          "tokenMints_aggregate": {
+            "aggregate": {
+              "sum": {
+                "quantity": "37681"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/multipleAssetsTokenSupply.graphql",
+  "test_name": "fb_multipleAssetsTokenSupply_preprod",
+  "variables": {
+    "assetIds": [
+      "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc056594649",
+      "1f9129d591f82b5d6a764b74f9826d01523b57ed5303d692c5e5683d544245415354",
+      "34250edd1e9836f5378702fbf9416b709bc140e04f668cc3552085184154414441636f696e"
+    ]
+  }
+}

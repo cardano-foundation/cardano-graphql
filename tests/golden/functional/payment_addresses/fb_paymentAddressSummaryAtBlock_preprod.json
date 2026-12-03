@@ -1,0 +1,59 @@
+{
+  "anchor_block": 4500000,
+  "description": "Address balance summary pinned with atBlock=4500000. summary(atBlock:) is computed historically, so this response is immutable no matter what the address does later - verified by observing an active address change balance across atBlock values while this one does not.",
+  "expected": {
+    "data": {
+      "paymentAddresses": [
+        {
+          "summary": {
+            "assetBalances": [
+              {
+                "asset": {
+                  "assetId": "ada",
+                  "description": null,
+                  "name": "ada"
+                },
+                "quantity": "9000000"
+              },
+              {
+                "asset": {
+                  "assetId": "5438685412dc5686b7298b208f4acf5a3c0c071fbf57494273522322",
+                  "description": null,
+                  "name": null
+                },
+                "quantity": "2"
+              },
+              {
+                "asset": {
+                  "assetId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad00",
+                  "description": null,
+                  "name": null
+                },
+                "quantity": "2"
+              },
+              {
+                "asset": {
+                  "assetId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad01",
+                  "description": null,
+                  "name": null
+                },
+                "quantity": "2"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/fireblocks/paymentAddressSummary.graphql",
+  "test_name": "fb_paymentAddressSummaryAtBlock_preprod",
+  "variables": {
+    "addresses": [
+      "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl"
+    ],
+    "atBlock": 4500000
+  }
+}
