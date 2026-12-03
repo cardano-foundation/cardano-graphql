@@ -1,0 +1,15 @@
+query withdrawalsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  withdrawals(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ address: asc }, { amount: asc }]
+  ) {
+    address
+    amount
+    redeemer { fee index purpose scriptHash unitMem unitSteps }
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+  }
+}

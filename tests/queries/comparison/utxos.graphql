@@ -1,0 +1,20 @@
+query utxosComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  utxos(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ address: asc }, { index: asc }, { addressHasScript: asc }, { txHash: asc }]
+  ) {
+    address
+    addressHasScript
+    datum { bytes hash value }
+    index
+    paymentCredential
+    script { hash serialisedSize type }
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+    txHash
+    value
+  }
+}

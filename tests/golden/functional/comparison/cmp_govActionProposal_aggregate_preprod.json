@@ -1,0 +1,22 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: govActionProposal_aggregate, bounded on index because the transaction/block bound path crashes the server in 9.0.2.",
+  "expected": {
+    "data": {
+      "govActionProposal_aggregate": {
+        "aggregate": {
+          "count": "111"
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/govActionProposal_aggregate.graphql",
+  "test_name": "cmp_govActionProposal_aggregate_preprod",
+  "timeout_s": 900,
+  "variables": {
+    "maxIndex": 1000
+  }
+}

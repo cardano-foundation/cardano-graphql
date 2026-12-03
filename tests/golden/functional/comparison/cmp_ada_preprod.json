@@ -1,0 +1,22 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: ada. Inherently volatile; moving fields are masked and the shape is asserted.",
+  "expected": {
+    "data": {
+      "ada": {
+        "supply": {
+          "max": "45000000000000000"
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [
+    "data.ada.supply.circulating",
+    "data.ada.supply.total"
+  ],
+  "network": "preprod",
+  "query_file": "queries/comparison/ada.graphql",
+  "test_name": "cmp_ada_preprod",
+  "variables": {}
+}

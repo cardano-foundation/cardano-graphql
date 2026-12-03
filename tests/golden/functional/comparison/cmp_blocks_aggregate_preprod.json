@@ -1,0 +1,26 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: blocks_aggregate. Bounded to blocks <= 500,000 / epoch <= 100: a fixed slice of history that does not drift as the chain advances, and ~19x cheaper than bounding at the anchor block (10s vs 207s for transactions_aggregate) which keeps the suite practical to run.",
+  "expected": {
+    "data": {
+      "blocks_aggregate": {
+        "aggregate": {
+          "count": "500000",
+          "sum": {
+            "fees": "78246502443",
+            "size": 434687281
+          }
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/blocks_aggregate.graphql",
+  "test_name": "cmp_blocks_aggregate_preprod",
+  "timeout_s": 600,
+  "variables": {
+    "maxBlock": 500000
+  }
+}

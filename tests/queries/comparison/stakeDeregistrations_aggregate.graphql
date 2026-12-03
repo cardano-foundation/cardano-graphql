@@ -1,0 +1,11 @@
+query stakeDeregistrations_aggregateComparison(
+  $maxBlock: Int
+) {
+  stakeDeregistrations_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

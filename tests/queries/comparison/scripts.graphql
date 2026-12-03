@@ -1,0 +1,15 @@
+query scriptsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  scripts(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ serialisedSize: asc }, { type: asc }]
+  ) {
+    hash
+    serialisedSize
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+    type
+  }
+}

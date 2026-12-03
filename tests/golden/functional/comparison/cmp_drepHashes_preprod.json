@@ -1,0 +1,37 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: drepHashes. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "drepHashes": [
+        {
+          "has_script": false,
+          "id": 30,
+          "raw": "56353cb569b3011885ad4859d370a6511db547eb7ecb3d80762750a3",
+          "view": "drep12c6nedtfkvq33pddfpvaxu9x2ywm23lt0m9nmqrkyag2xps9yv0"
+        },
+        {
+          "has_script": false,
+          "id": 140,
+          "raw": "5064b671634d14cb8d543e71dd8eb437a47efb47b0b22882866c420d",
+          "view": "drep12pjtvutrf52vhr258ecamr45x7j8a768kzez3q5xd3pq6tn5ykw"
+        },
+        {
+          "has_script": false,
+          "id": 173,
+          "raw": "8b75035882d4165bea8000c4d3f2c123ae33c1d92a751a78135a2402",
+          "view": "drep13d6sxkyz6st9h65qqrzd8ukpywhr8swe9f6357qntgjqye0gttd"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/drepHashes.graphql",
+  "test_name": "cmp_drepHashes_preprod",
+  "variables": {
+    "limit": 3,
+    "maxId": 500
+  }
+}

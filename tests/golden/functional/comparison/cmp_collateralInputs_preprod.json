@@ -1,0 +1,88 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: collateralInputs. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "collateralInputs": [
+        {
+          "address": "addr_test1qp002c8zm8qurm8hhpm53qnwq5klq59nfkh64wdsa0ezzfm6a4dhtf3j9wq9nv8he0saauehl0z8muf77jx20ptdp29sdfzqun",
+          "sourceTransaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "168493",
+            "hash": "1d023d07060289459b66850c32333ad1cf570a994cd1ee7255dfb66ffa9cf4f6",
+            "includedAt": "2022-11-03T16:00:50Z",
+            "invalidBefore": null
+          },
+          "sourceTxHash": "1d023d07060289459b66850c32333ad1cf570a994cd1ee7255dfb66ffa9cf4f6",
+          "sourceTxIndex": 0,
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "226001",
+            "hash": "0e71f445fd3baba00173c71a5bc4b1f0558fa965a9f78384bcbe5b81d185bd13",
+            "includedAt": "2022-11-05T17:18:37Z",
+            "invalidBefore": "11985409"
+          },
+          "txHash": "0e71f445fd3baba00173c71a5bc4b1f0558fa965a9f78384bcbe5b81d185bd13",
+          "value": "5000000"
+        },
+        {
+          "address": "addr_test1qp002c8zm8qurm8hhpm53qnwq5klq59nfkh64wdsa0ezzfm6a4dhtf3j9wq9nv8he0saauehl0z8muf77jx20ptdp29sdfzqun",
+          "sourceTransaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "168493",
+            "hash": "1d023d07060289459b66850c32333ad1cf570a994cd1ee7255dfb66ffa9cf4f6",
+            "includedAt": "2022-11-03T16:00:50Z",
+            "invalidBefore": null
+          },
+          "sourceTxHash": "1d023d07060289459b66850c32333ad1cf570a994cd1ee7255dfb66ffa9cf4f6",
+          "sourceTxIndex": 0,
+          "transaction": {
+            "blockIndex": 3,
+            "deposit": "0",
+            "fee": "226177",
+            "hash": "62bef6a9c0bcd2f0412526b54de89630404dfaefea97468e6e1e0c20b17610ea",
+            "includedAt": "2022-11-04T02:13:25Z",
+            "invalidBefore": "11844753"
+          },
+          "txHash": "62bef6a9c0bcd2f0412526b54de89630404dfaefea97468e6e1e0c20b17610ea",
+          "value": "5000000"
+        },
+        {
+          "address": "addr_test1qp002c8zm8qurm8hhpm53qnwq5klq59nfkh64wdsa0ezzfm6a4dhtf3j9wq9nv8he0saauehl0z8muf77jx20ptdp29sdfzqun",
+          "sourceTransaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "168493",
+            "hash": "1d023d07060289459b66850c32333ad1cf570a994cd1ee7255dfb66ffa9cf4f6",
+            "includedAt": "2022-11-03T16:00:50Z",
+            "invalidBefore": null
+          },
+          "sourceTxHash": "1d023d07060289459b66850c32333ad1cf570a994cd1ee7255dfb66ffa9cf4f6",
+          "sourceTxIndex": 0,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "244436",
+            "hash": "d3f7979bbe73f03d8e0f471050e2335e35f0cff2596d0000ad9944d4ecd21c8f",
+            "includedAt": "2022-11-23T03:47:46Z",
+            "invalidBefore": "13492046"
+          },
+          "txHash": "d3f7979bbe73f03d8e0f471050e2335e35f0cff2596d0000ad9944d4ecd21c8f",
+          "value": "5000000"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/collateralInputs.graphql",
+  "test_name": "cmp_collateralInputs_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

@@ -1,0 +1,11 @@
+query voteProcedure_aggregateComparison(
+  $maxBlock: Int
+) {
+  voteProcedure_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# StakePool_bool_exp.registrationTransaction crashes the server in 9.0.2, so no
+# time-based bound is available for this root; see the golden description.
+query stakePools_aggregateComparison {
+  stakePools_aggregate(
+    where: { pledge: { _gte: "0" } }
+  ) {
+    aggregate {
+      count
+      sum { fixedCost pledge }
+    }
+  }
+}

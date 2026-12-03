@@ -1,0 +1,27 @@
+query blocksComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  blocks(
+    limit: $limit
+    where: { number: { _lte: $maxBlock } }
+    order_by: [{ hash: asc }, { number: asc }, { slotNo: asc }, { size: asc }]
+  ) {
+    epoch { blocksCount fees lastBlockTime nonce number output }
+    epochNo
+    fees
+    forgedAt
+    hash
+    nextBlock { epochNo fees forgedAt hash number opCert }
+    number
+    opCert
+    previousBlock { epochNo fees forgedAt hash number opCert }
+    protocolVersion
+    size
+    slotInEpoch
+    slotLeader { description hash }
+    slotNo
+    transactionsCount
+    vrfKey
+  }
+}

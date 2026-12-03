@@ -1,0 +1,12 @@
+query redeemers_aggregateComparison(
+  $maxBlock: Int
+) {
+  redeemers_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+      sum { fee unitMem unitSteps }
+    }
+  }
+}

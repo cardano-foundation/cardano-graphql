@@ -1,0 +1,21 @@
+query epochsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  epochs(
+    limit: $limit
+    where: { number: { _lte: $maxBlock } }
+    order_by: [{ number: asc }, { fees: asc }, { blocksCount: asc }, { output: asc }]
+  ) {
+    adaPots { deposits_drep deposits_proposal deposits_stake fees reserves rewards }
+    blocksCount
+    fees
+    lastBlockTime
+    nonce
+    number
+    output
+    protocolParams { a0 coinsPerUtxoByte collateralPercent costModels decentralisationParam eMax }
+    startedAt
+    transactionsCount
+  }
+}

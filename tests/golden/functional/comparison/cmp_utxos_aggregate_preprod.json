@@ -1,0 +1,22 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: utxos_aggregate, bounded to blocks <= 100,000 and count-only; wider bounds or sums take many minutes on this dataset.",
+  "expected": {
+    "data": {
+      "utxos_aggregate": {
+        "aggregate": {
+          "count": "0"
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/utxos_aggregate.graphql",
+  "test_name": "cmp_utxos_aggregate_preprod",
+  "timeout_s": 900,
+  "variables": {
+    "maxBlock": 100000
+  }
+}

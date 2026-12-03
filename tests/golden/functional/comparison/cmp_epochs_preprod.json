@@ -1,0 +1,55 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: epochs. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "epochs": [
+        {
+          "adaPots": null,
+          "blocksCount": "11",
+          "fees": "0",
+          "lastBlockTime": "2022-06-05T12:01:40Z",
+          "nonce": null,
+          "number": 0,
+          "output": "0",
+          "protocolParams": null,
+          "startedAt": "2022-06-01T00:00:00Z",
+          "transactionsCount": "0"
+        },
+        {
+          "adaPots": null,
+          "blocksCount": "10",
+          "fees": "0",
+          "lastBlockTime": "2022-06-10T12:00:40Z",
+          "nonce": null,
+          "number": 1,
+          "output": "0",
+          "protocolParams": null,
+          "startedAt": "2022-06-06T00:00:00Z",
+          "transactionsCount": "0"
+        },
+        {
+          "adaPots": null,
+          "blocksCount": "14",
+          "fees": "0",
+          "lastBlockTime": "2022-06-15T12:00:20Z",
+          "nonce": null,
+          "number": 2,
+          "output": "0",
+          "protocolParams": null,
+          "startedAt": "2022-06-11T00:00:20Z",
+          "transactionsCount": "0"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/epochs.graphql",
+  "test_name": "cmp_epochs_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: utxos. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. NOTE: utxos is the current unspent set, so a bounded window still changes if one of these outputs is later spent.",
+  "expected": {
+    "data": {
+      "utxos": [
+        {
+          "address": "2JZF6DQDSxEA9THJkMb7snKgodJMqc9zpKmcYU4ivGYfsxnSZCNKYGdjBNjJPjfeuD4uYYmRH95v7F8wzLnnv9LeJDt5RJq",
+          "addressHasScript": false,
+          "datum": null,
+          "index": 2,
+          "paymentCredential": null,
+          "script": null,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "253897",
+            "hash": "6ef26823072a391bb0be89fbf6e374c539af5259b863be0ac50e7281e769db30",
+            "includedAt": "2025-05-16T11:22:23Z",
+            "invalidBefore": null
+          },
+          "txHash": "6ef26823072a391bb0be89fbf6e374c539af5259b863be0ac50e7281e769db30",
+          "value": "1206800"
+        },
+        {
+          "address": "2JZF6DQDSxEAWjh3pHcuCqCtstC88MKWKBnFMMCHGu7PzmaU9vthLFvmvHfCQTJcq7twikq4Y5xLFjKo4HKa7Q4fm6w4tU6",
+          "addressHasScript": false,
+          "datum": null,
+          "index": 1,
+          "paymentCredential": null,
+          "script": null,
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "194717",
+            "hash": "bce7b60014ab462ab6227073ea6c1ccd38abbc204e63d7ee6e976116640b3145",
+            "includedAt": "2024-04-29T08:09:31Z",
+            "invalidBefore": null
+          },
+          "txHash": "bce7b60014ab462ab6227073ea6c1ccd38abbc204e63d7ee6e976116640b3145",
+          "value": "659465563"
+        },
+        {
+          "address": "2JZF6DQDSxEAWjh3pHcuCqCtstC88MKWKBnFMMCHGu7PzmaU9vthLFvmvHfCQTJcq7twikq4Y5xLFjKo4HKa7Q4fm6w4tU6",
+          "addressHasScript": false,
+          "datum": null,
+          "index": 2,
+          "paymentCredential": null,
+          "script": null,
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "194717",
+            "hash": "bce7b60014ab462ab6227073ea6c1ccd38abbc204e63d7ee6e976116640b3145",
+            "includedAt": "2024-04-29T08:09:31Z",
+            "invalidBefore": null
+          },
+          "txHash": "bce7b60014ab462ab6227073ea6c1ccd38abbc204e63d7ee6e976116640b3145",
+          "value": "1219730"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/utxos.graphql",
+  "test_name": "cmp_utxos_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

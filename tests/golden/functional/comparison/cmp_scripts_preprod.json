@@ -1,0 +1,58 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: scripts. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "scripts": [
+        {
+          "hash": "186e32faa80a26810392fda6d559c7ed4721a65ce1c9d4ef3e1c87b4",
+          "serialisedSize": 6,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "179794",
+            "hash": "2675b06343c1f75cef2b9524468cf7fc2aa99efdd651bbd6428dac4772d281f2",
+            "includedAt": "2024-08-30T19:09:25Z",
+            "invalidBefore": null
+          },
+          "type": "plutusV3"
+        },
+        {
+          "hash": "914d97d63e2b7113465739faddd82362b1deaeedbcc4d01016c35c6e",
+          "serialisedSize": 6,
+          "transaction": {
+            "blockIndex": 2,
+            "deposit": "0",
+            "fee": "175066",
+            "hash": "5b9fba4cd21847c5f9b4cd2b271ed5b742eb7de8d8ebf2c5f4a1c0c63fc51985",
+            "includedAt": "2024-11-19T00:09:18Z",
+            "invalidBefore": null
+          },
+          "type": "plutusV3"
+        },
+        {
+          "hash": "789824bb4bcdc53d96c9114a9aec50149eb0ec7198d292c172556ec1",
+          "serialisedSize": 7,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "178891",
+            "hash": "49ce00ba55750ff61cd04c1b19bb09207167879f48aa1c5b18a4699d8fa5adb0",
+            "includedAt": "2023-01-23T10:47:03Z",
+            "invalidBefore": null
+          },
+          "type": "plutusV1"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/scripts.graphql",
+  "test_name": "cmp_scripts_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

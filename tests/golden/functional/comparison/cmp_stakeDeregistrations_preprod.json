@@ -1,0 +1,76 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: stakeDeregistrations. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "stakeDeregistrations": [
+        {
+          "address": "stake_test17p0ca2vettref2na4nt77c6fxm7tkfmh6q402zpm6l2temq8x3wet",
+          "redeemer": {
+            "fee": "4290",
+            "index": 0,
+            "purpose": "cert",
+            "scriptHash": "5f8ea9995ac794aa7dacd7ef634936fcbb2777d02af5083bd7d4bcec",
+            "unitMem": "49144",
+            "unitSteps": "20170469"
+          },
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "-2000000",
+            "fee": "446609",
+            "hash": "86eb1ec3ee51950dd52291bb77822217bf962cb23f768ee2a0561c8cb437b462",
+            "includedAt": "2026-01-20T09:38:23Z",
+            "invalidBefore": "113218620"
+          }
+        },
+        {
+          "address": "stake_test17p0qq3mkh5nv8t7upyzdcauswc2e3c2kh70fc486fhfzazgu8qcww",
+          "redeemer": {
+            "fee": "3857",
+            "index": 1,
+            "purpose": "cert",
+            "scriptHash": "5e004776bd26c3afdc0904dc7790761598e156bf9e9c54fa4dd22e89",
+            "unitMem": "49678",
+            "unitSteps": "13727703"
+          },
+          "transaction": {
+            "blockIndex": 4,
+            "deposit": "-4000000",
+            "fee": "1077542",
+            "hash": "faa418a5919adc4afb92be1e4e8fae3e268dd8432f0882af373eaad683e73b1d",
+            "includedAt": "2025-06-01T08:13:19Z",
+            "invalidBefore": null
+          }
+        },
+        {
+          "address": "stake_test17p5fkckzxxr65jychxlvgafd6v5q9yls8dvwqh2f7zsxw6qxtxce3",
+          "redeemer": {
+            "fee": "20265",
+            "index": 0,
+            "purpose": "cert",
+            "scriptHash": "689b62c23187aa4898b9bec4752dd3280293f03b58e05d49f0a06768",
+            "unitMem": "259772",
+            "unitSteps": "73171034"
+          },
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "-2000000",
+            "fee": "283035",
+            "hash": "0203bd9d26b0d3f69ea2936114a118ca0f36ce5a8e54cad4ff6c21e164ba73fe",
+            "includedAt": "2025-07-10T13:35:14Z",
+            "invalidBefore": null
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/stakeDeregistrations.graphql",
+  "test_name": "cmp_stakeDeregistrations_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

@@ -1,0 +1,16 @@
+query drepRegistrationsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  drepRegistrations(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ DRepId: asc }, { deposit: asc }]
+  ) {
+    DRepId
+    deposit
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+    votingAnchor { data_hash id type url }
+    voting_anchor_id
+  }
+}

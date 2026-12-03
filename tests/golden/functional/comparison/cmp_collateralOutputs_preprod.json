@@ -1,0 +1,73 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: collateralOutputs. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "collateralOutputs": [
+        {
+          "address": "addr_test1qp00h9nejulwfhnpcdhcn8uzj5ux3wfjez2jpz6ry9l7u8nugx07hh65qhg70wkl0wvy6rne6hd2gtd3j7gyle6jkdusz9pm22",
+          "addressHasScript": false,
+          "datum": null,
+          "index": 2,
+          "paymentCredential": "5efb9679973ee4de61c36f899f82953868b932c895208b43217fee1e",
+          "script": null,
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "348869",
+            "hash": "3edd7612a8876d1105586e95d72dbcd08c952250c1e8c276af7c0d9431e91b35",
+            "includedAt": "2024-02-13T10:36:40Z",
+            "invalidBefore": null
+          },
+          "txHash": "3edd7612a8876d1105586e95d72dbcd08c952250c1e8c276af7c0d9431e91b35",
+          "value": "99979748235"
+        },
+        {
+          "address": "addr_test1qp00h9nejulwfhnpcdhcn8uzj5ux3wfjez2jpz6ry9l7u8nugx07hh65qhg70wkl0wvy6rne6hd2gtd3j7gyle6jkdusz9pm22",
+          "addressHasScript": false,
+          "datum": null,
+          "index": 2,
+          "paymentCredential": "5efb9679973ee4de61c36f899f82953868b932c895208b43217fee1e",
+          "script": null,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "525531",
+            "hash": "65d50eb988030620e8cf58169244e702356d3fb54a7bb58451f72f24487621aa",
+            "includedAt": "2024-02-13T13:51:56Z",
+            "invalidBefore": "52148989"
+          },
+          "txHash": "65d50eb988030620e8cf58169244e702356d3fb54a7bb58451f72f24487621aa",
+          "value": "99986921528"
+        },
+        {
+          "address": "addr_test1qp00h9nejulwfhnpcdhcn8uzj5ux3wfjez2jpz6ry9l7u8nugx07hh65qhg70wkl0wvy6rne6hd2gtd3j7gyle6jkdusz9pm22",
+          "addressHasScript": false,
+          "datum": null,
+          "index": 3,
+          "paymentCredential": "5efb9679973ee4de61c36f899f82953868b932c895208b43217fee1e",
+          "script": null,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "802104",
+            "hash": "0674afb7ccc36181f9d0a92a7253db71e52ba8493409ed449126d8b7e3bf0a37",
+            "includedAt": "2024-02-15T10:57:31Z",
+            "invalidBefore": "52311360"
+          },
+          "txHash": "0674afb7ccc36181f9d0a92a7253db71e52ba8493409ed449126d8b7e3bf0a37",
+          "value": "99981993990"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/collateralOutputs.graphql",
+  "test_name": "cmp_collateralOutputs_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

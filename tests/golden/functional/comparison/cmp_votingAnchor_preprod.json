@@ -1,0 +1,39 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: votingAnchor. Ordered ascending on server-validated sort keys and limited, so the first rows stay fixed as new data appends.",
+  "expected": {
+    "data": {
+      "votingAnchor": [
+        {
+          "data_hash": "7032e8aa7abccc301e001b0d839af70dba750e351c33476294d8adaceb160256",
+          "id": 373,
+          "offChainData": null,
+          "type": "drep",
+          "url": "another"
+        },
+        {
+          "data_hash": "c5d65e6670e5d5da31576123c65d386cada40c6a220d8c68633c5dbd1c7c390a",
+          "id": 744,
+          "offChainData": null,
+          "type": "drep",
+          "url": "http://dreptalk.com/drep/c5d65e6670e5d5da31576123c65d386cada40c6a220d8c68633c5dbd1c7c390a.json"
+        },
+        {
+          "data_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "id": 48,
+          "offChainData": null,
+          "type": "vote",
+          "url": "http://example.com"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/votingAnchor.graphql",
+  "test_name": "cmp_votingAnchor_preprod",
+  "variables": {
+    "limit": 3
+  }
+}

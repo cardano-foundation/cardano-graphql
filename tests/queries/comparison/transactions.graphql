@@ -1,0 +1,23 @@
+query transactionsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  transactions(
+    limit: $limit
+    where: { block: { number: { _lte: $maxBlock } } }
+    order_by: [{ hash: asc }, { size: asc }, { blockIndex: asc }, { deposit: asc }]
+  ) {
+    block { epochNo fees forgedAt hash number opCert }
+    blockIndex
+    deposit
+    fee
+    hash
+    includedAt
+    invalidBefore
+    invalidHereafter
+    scriptSize
+    size
+    totalOutput
+    validContract
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: activeStake. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "activeStake": [
+        {
+          "address": "stake_test17p09knny0kzwdzy4ehat8fk7wfpy7wh80kl6f637ra8h0ucs6ud6q",
+          "amount": "5000000000",
+          "epoch": {
+            "blocksCount": "18653",
+            "fees": "5432411051",
+            "lastBlockTime": "2024-03-01T23:59:37Z",
+            "nonce": "017b37120ca43c8d9b9a9991c71b0b74bc978809f7f56703acfdf3d5f6cc5e65",
+            "number": 127,
+            "output": "196499852697644"
+          },
+          "epochNo": 127,
+          "registeredWith": {
+            "fixedCost": "170000000",
+            "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
+            "margin": 0.0069,
+            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
+            "pledge": "220000000000"
+          },
+          "stakePoolHash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
+          "stakePoolId": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
+        },
+        {
+          "address": "stake_test17p09knny0kzwdzy4ehat8fk7wfpy7wh80kl6f637ra8h0ucs6ud6q",
+          "amount": "5000000000",
+          "epoch": {
+            "blocksCount": "17605",
+            "fees": "6973474315",
+            "lastBlockTime": "2024-03-06T23:59:21Z",
+            "nonce": "268b34ddb9c77cd4736970cf634c7fdcdc6994f5e70b589c2190b77ff13d45b4",
+            "number": 128,
+            "output": "247788599556452190"
+          },
+          "epochNo": 128,
+          "registeredWith": {
+            "fixedCost": "170000000",
+            "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
+            "margin": 0.0069,
+            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
+            "pledge": "220000000000"
+          },
+          "stakePoolHash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
+          "stakePoolId": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
+        },
+        {
+          "address": "stake_test17p09knny0kzwdzy4ehat8fk7wfpy7wh80kl6f637ra8h0ucs6ud6q",
+          "amount": "5000000000",
+          "epoch": {
+            "blocksCount": "17250",
+            "fees": "5040950794",
+            "lastBlockTime": "2024-03-11T23:59:00Z",
+            "nonce": "619f45d8f09ad4b512cae6cb8b60a0772e302109b26e092153ea8fb7b1428a1e",
+            "number": 129,
+            "output": "443329825244773"
+          },
+          "epochNo": 129,
+          "registeredWith": {
+            "fixedCost": "170000000",
+            "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
+            "margin": 0.0069,
+            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
+            "pledge": "220000000000"
+          },
+          "stakePoolHash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
+          "stakePoolId": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/activeStake.graphql",
+  "test_name": "cmp_activeStake_preprod",
+  "variables": {
+    "limit": 3,
+    "maxEpoch": 250
+  }
+}

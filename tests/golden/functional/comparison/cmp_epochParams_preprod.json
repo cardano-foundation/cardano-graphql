@@ -1,0 +1,91 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: epochParams. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "epochParams": [
+        {
+          "committee_max_term_length": 146,
+          "committee_min_size": 3,
+          "drep_activity": 20,
+          "drep_deposit": "500000000",
+          "dvt_committee_no_confidence": 0.6,
+          "dvt_committee_normal": 0.67,
+          "dvt_hard_fork_initiation": 0.6,
+          "dvt_motion_no_confidence": 0.67,
+          "dvt_p_p_economic_group": 0.67,
+          "dvt_p_p_gov_group": 0.75,
+          "dvt_p_p_network_group": 0.67,
+          "dvt_p_p_technical_group": 0.67,
+          "dvt_treasury_withdrawal": 0.67,
+          "dvt_update_to_constitution": 0.75,
+          "epoch_no": 233,
+          "gov_action_deposit": "100000000000",
+          "gov_action_lifetime": 6,
+          "pvt_committee_no_confidence": 0.51,
+          "pvt_committee_normal": 0.51,
+          "pvt_hard_fork_initiation": 0.51,
+          "pvt_motion_no_confidence": 0.51,
+          "pvtpp_security_group": 0.51
+        },
+        {
+          "committee_max_term_length": 146,
+          "committee_min_size": 3,
+          "drep_activity": 20,
+          "drep_deposit": "500000000",
+          "dvt_committee_no_confidence": 0.6,
+          "dvt_committee_normal": 0.67,
+          "dvt_hard_fork_initiation": 0.6,
+          "dvt_motion_no_confidence": 0.67,
+          "dvt_p_p_economic_group": 0.67,
+          "dvt_p_p_gov_group": 0.75,
+          "dvt_p_p_network_group": 0.67,
+          "dvt_p_p_technical_group": 0.67,
+          "dvt_treasury_withdrawal": 0.67,
+          "dvt_update_to_constitution": 0.75,
+          "epoch_no": 234,
+          "gov_action_deposit": "100000000000",
+          "gov_action_lifetime": 6,
+          "pvt_committee_no_confidence": 0.51,
+          "pvt_committee_normal": 0.51,
+          "pvt_hard_fork_initiation": 0.51,
+          "pvt_motion_no_confidence": 0.51,
+          "pvtpp_security_group": 0.51
+        },
+        {
+          "committee_max_term_length": 146,
+          "committee_min_size": 3,
+          "drep_activity": 20,
+          "drep_deposit": "500000000",
+          "dvt_committee_no_confidence": 0.6,
+          "dvt_committee_normal": 0.67,
+          "dvt_hard_fork_initiation": 0.6,
+          "dvt_motion_no_confidence": 0.67,
+          "dvt_p_p_economic_group": 0.67,
+          "dvt_p_p_gov_group": 0.75,
+          "dvt_p_p_network_group": 0.67,
+          "dvt_p_p_technical_group": 0.67,
+          "dvt_treasury_withdrawal": 0.67,
+          "dvt_update_to_constitution": 0.75,
+          "epoch_no": 235,
+          "gov_action_deposit": "100000000000",
+          "gov_action_lifetime": 6,
+          "pvt_committee_no_confidence": 0.51,
+          "pvt_committee_normal": 0.51,
+          "pvt_hard_fork_initiation": 0.51,
+          "pvt_motion_no_confidence": 0.51,
+          "pvtpp_security_group": 0.51
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/epochParams.graphql",
+  "test_name": "cmp_epochParams_preprod",
+  "variables": {
+    "limit": 3,
+    "maxEpoch": 250
+  }
+}

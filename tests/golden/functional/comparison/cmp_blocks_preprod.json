@@ -1,0 +1,154 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: blocks. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "blocks": [
+        {
+          "epoch": {
+            "blocksCount": "17111",
+            "fees": "6424177800",
+            "lastBlockTime": "2023-08-09T23:59:46Z",
+            "nonce": "48c0b2e01ae9a5a4cab1d81e57a7a3dfdde03c228d25f5c46218af13b2aa3b74",
+            "number": 86,
+            "output": "174677862854697"
+          },
+          "epochNo": 86,
+          "fees": "2347444",
+          "forgedAt": "2023-08-06T23:17:04Z",
+          "hash": "0000044b2dfd18b0a4d5363219958aa6eee00ec88754c0ae55fe43864904670b",
+          "nextBlock": {
+            "epochNo": 86,
+            "fees": "0",
+            "forgedAt": "2023-08-06T23:17:05Z",
+            "hash": "f471d06b82027892abe256feb6a3d01ba534f29aee5de6e9da82bf37f30785e2",
+            "number": 1244330,
+            "opCert": "ddab33a516fd12626871c2bfff23a1ce14d07b994fdd29a79f6b4a9bd02bc36c"
+          },
+          "number": 1244329,
+          "opCert": "09a11c2cd0cfd7c603847f3a068277e65da4c43532e71859283592851887aa1d",
+          "previousBlock": {
+            "epochNo": 86,
+            "fees": "2345895",
+            "forgedAt": "2023-08-06T23:16:11Z",
+            "hash": "641866ec12a4e75ebcc39d3191b7c54231b4827f59e16694891ee3a5d7cc7c66",
+            "number": 1244328,
+            "opCert": "6d112bdde18c89fef6f175e63f4295c6aafcebd58291010f512368314462786a"
+          },
+          "protocolVersion": {
+            "major": 8,
+            "minor": 0
+          },
+          "size": 1447,
+          "slotInEpoch": "170224",
+          "slotLeader": {
+            "description": "Pool-95096da69d3fb644",
+            "hash": "95096da69d3fb64416be72a0c9ce474c72c59da0db19a556dc430abc"
+          },
+          "slotNo": "35680624",
+          "transactionsCount": "2",
+          "vrfKey": "vrf_vk1lzasyweeqjx43grn7jgnfs7dkp2njn7g370yd6etzr5fhsr0vlys87aczw"
+        },
+        {
+          "epoch": {
+            "blocksCount": "18095",
+            "fees": "5276965736",
+            "lastBlockTime": "2024-05-15T23:59:42Z",
+            "nonce": "4bbe7b2a03d75ce8f08aac313fe9c5747d6a5c1654c2ac78d3b0de7bd6c6923a",
+            "number": 142,
+            "output": "423359939585373"
+          },
+          "epochNo": 142,
+          "fees": "563903",
+          "forgedAt": "2024-05-15T22:44:13Z",
+          "hash": "000005d430a242f984b7649d7414577caf17c568899c7063ee7cd04d6e24bcd2",
+          "nextBlock": {
+            "epochNo": 142,
+            "fees": "0",
+            "forgedAt": "2024-05-15T22:44:16Z",
+            "hash": "27e73fcbbaba2d6daf4f197bdb96164b0e223dfe821adb87a6ce488580568c10",
+            "number": 2245713,
+            "opCert": "8dc4856300b7cd804c0ccb99a638e3a1b9fb0a2540fefb0fbd1d3de563434b39"
+          },
+          "number": 2245712,
+          "opCert": "4a75bb54a40c6f3267c88aa4dc791c15b8ddaae44765b9dfb397458895568dbd",
+          "previousBlock": {
+            "epochNo": 142,
+            "fees": "706845",
+            "forgedAt": "2024-05-15T22:43:46Z",
+            "hash": "0c432ff933a5c97f062f56f6f7947e4c37f665562adb9b13e1c8882b0deb597a",
+            "number": 2245711,
+            "opCert": "1636bab9dbb3149afa77e20e949b783a3160d1e3ccb602fffca72e926f72944d"
+          },
+          "protocolVersion": {
+            "major": 8,
+            "minor": 0
+          },
+          "size": 1332,
+          "slotInEpoch": "427453",
+          "slotLeader": {
+            "description": "Pool-8ed5ab11e76094fa",
+            "hash": "8ed5ab11e76094fa2a2ab29fc3a57498d07e68f6fde6f326162eea88"
+          },
+          "slotNo": "60129853",
+          "transactionsCount": "2",
+          "vrfKey": "vrf_vk1zqpmsxhsn39vk4fwp7an8llpys2nvreggtqwqg93rvyuhqhhchjq0gqduw"
+        },
+        {
+          "epoch": {
+            "blocksCount": "15322",
+            "fees": "14967774995",
+            "lastBlockTime": "2024-08-28T23:59:35Z",
+            "nonce": "40dfd416fddb5d33585293f14de2af2acb8ca1a93eaf6aa35fa138c800683092",
+            "number": 163,
+            "output": "491507979662803"
+          },
+          "epochNo": 163,
+          "fees": "642716",
+          "forgedAt": "2024-08-27T19:52:30Z",
+          "hash": "000006916e0bb6d613e2a149743b208c3ed888692bd4f339214e03e87b3b8e57",
+          "nextBlock": {
+            "epochNo": 163,
+            "fees": "1284901",
+            "forgedAt": "2024-08-27T19:52:39Z",
+            "hash": "444b8c1429b06087d5f2d4538fb4f81afc9051492060e454419ee33900f6399b",
+            "number": 2632111,
+            "opCert": "873bdd3584228477e9d9ee6b60a9cd6000627acf154126162178860ba752e9cd"
+          },
+          "number": 2632110,
+          "opCert": "8cc744c58c7a05709e02beb11b63c311687a1c1308b11e483d1c728f4f6fbf7d",
+          "previousBlock": {
+            "epochNo": 163,
+            "fees": "436881",
+            "forgedAt": "2024-08-27T19:52:10Z",
+            "hash": "4b805b51d2b9598fce70cfdede63ace4704fa22bc9114224d682b2491c121d36",
+            "number": 2632109,
+            "opCert": "873bdd3584228477e9d9ee6b60a9cd6000627acf154126162178860ba752e9cd"
+          },
+          "protocolVersion": {
+            "major": 9,
+            "minor": 1
+          },
+          "size": 668,
+          "slotInEpoch": "330750",
+          "slotLeader": {
+            "description": "Pool-1e3105f23f2ac91b",
+            "hash": "1e3105f23f2ac91b3fb4c35fa4fe301421028e356e114944e902005b"
+          },
+          "slotNo": "69105150",
+          "transactionsCount": "1",
+          "vrfKey": "vrf_vk1kkc5ar4jt2fkdcxp5sa0ekxsskfyjgp082xuqwcn7stvwr2dultsuwejcz"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/blocks.graphql",
+  "test_name": "cmp_blocks_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

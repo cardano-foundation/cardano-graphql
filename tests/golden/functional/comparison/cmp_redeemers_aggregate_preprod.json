@@ -1,0 +1,27 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: redeemers_aggregate. Bounded to blocks <= 500,000 / epoch <= 100: a fixed slice of history that does not drift as the chain advances, and ~19x cheaper than bounding at the anchor block (10s vs 207s for transactions_aggregate) which keeps the suite practical to run.",
+  "expected": {
+    "data": {
+      "redeemers_aggregate": {
+        "aggregate": {
+          "count": "69311",
+          "sum": {
+            "fee": "6366734930",
+            "unitMem": "77715816943",
+            "unitSteps": "26109478773955"
+          }
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/redeemers_aggregate.graphql",
+  "test_name": "cmp_redeemers_aggregate_preprod",
+  "timeout_s": 600,
+  "variables": {
+    "maxBlock": 500000
+  }
+}
