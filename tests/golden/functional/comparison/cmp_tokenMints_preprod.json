@@ -1,6 +1,6 @@
 {
   "anchor_block": 4500000,
-  "description": "Cross-instance comparison: tokenMints. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. order_by now ends in transaction.hash and asset.assetId so the window is tie-free.",
+  "description": "Cross-instance comparison: tokenMints. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. order_by now ends in transaction.hash, which is tie-free at the window boundary (rows 3 and 4 have different hashes). Adding asset.assetId as a further key made the query take about 300 s, so it is deliberately left out.",
   "expected": {
     "data": {
       "tokenMints": [
