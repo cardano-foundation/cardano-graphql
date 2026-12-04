@@ -94,13 +94,18 @@ def test_query_within_limit_is_accepted(client):
 # Query complexity limit
 # ---------------------------------------------------------------------------
 
-# Many aliased __typename selections: ~1 complexity point each, no DB work if the
-# limit is off. Kept under ~55 KB so it stays below the default 100 KB JSON body limit.
-_COMPLEXITY_PROBE_FIELDS = 3000
+# Many aliased genesis selections (static data, resolved instantly even when no limit
+# is set; cardanoDbMeta would hit cardano-node once per alias). __typename cannot be
+# used: graphql-query-complexity gives introspection fields no cost, so such a query
+# never trips the limit. Kept around 47 KB so it stays below the default 100 KB JSON
+# body limit.
+_COMPLEXITY_PROBE_FIELDS = 1500
 
 
 def _complex_query() -> str:
-    body = " ".join(f"a{i}: __typename" for i in range(_COMPLEXITY_PROBE_FIELDS))
+    body = " ".join(
+        f"a{i}:genesis{{shelley{{systemStart}}}}" for i in range(_COMPLEXITY_PROBE_FIELDS)
+    )
     return f"{{ {body} }}"
 
 
