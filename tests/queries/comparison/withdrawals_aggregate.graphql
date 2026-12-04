@@ -1,0 +1,12 @@
+query withdrawals_aggregateComparison(
+  $maxBlock: Int
+) {
+  withdrawals_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+      sum { amount }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Ada supply. Values move as the chain advances, so the golden masks them via
+# ignore_paths and this query asserts shape/reachability rather than amounts.
+query adaComparison {
+  ada {
+    supply {
+      circulating
+      max
+      total
+    }
+  }
+}

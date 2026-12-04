@@ -1,0 +1,14 @@
+query stakeDeregistrationsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  stakeDeregistrations(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ address: asc }]
+  ) {
+    address
+    redeemer { fee index purpose scriptHash unitMem unitSteps }
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+  }
+}

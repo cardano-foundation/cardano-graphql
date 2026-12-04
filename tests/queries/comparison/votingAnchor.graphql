@@ -1,0 +1,14 @@
+query votingAnchorComparison(
+  $limit: Int
+) {
+  votingAnchor(
+    limit: $limit
+    order_by: [{ url: asc }, { data_hash: asc }, { type: asc }]
+  ) {
+    data_hash
+    id
+    offChainData { bytes comment hash id is_valid json }
+    type
+    url
+  }
+}

@@ -1,0 +1,14 @@
+query tokenMintsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  tokenMints(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ quantity: asc }, { transaction: { hash: asc } }, { asset: { assetId: asc } }]
+  ) {
+    asset { assetId assetName decimals description fingerprint logo }
+    quantity
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+  }
+}

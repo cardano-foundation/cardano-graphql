@@ -1,0 +1,18 @@
+query activeStakeComparison(
+  $limit: Int
+  $maxEpoch: Int
+) {
+  activeStake(
+    limit: $limit
+    where: { epochNo: { _lte: $maxEpoch } }
+    order_by: [{ address: asc }, { epochNo: asc }, { amount: asc }, { stakePoolHash: asc }]
+  ) {
+    address
+    amount
+    epoch { blocksCount fees lastBlockTime nonce number output }
+    epochNo
+    registeredWith { fixedCost hash id margin metadataHash pledge }
+    stakePoolHash
+    stakePoolId
+  }
+}

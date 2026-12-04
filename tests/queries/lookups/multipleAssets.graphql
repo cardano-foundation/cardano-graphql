@@ -1,0 +1,15 @@
+query multipleAssets(
+  $assetIds: [Hex!]
+) {
+  assets(
+    where: { assetId: { _in: $assetIds } }
+    order_by: { assetId: asc }
+  ) {
+    assetId
+    assetName
+    name
+    decimals
+    fingerprint
+    policyId
+  }
+}

@@ -1,0 +1,16 @@
+query assetTokenSupply(
+  $assetId: Hex
+) {
+  assets(
+    where: { assetId: { _eq: $assetId } }
+    order_by: { assetId: asc }
+  ) {
+    tokenMints_aggregate {
+      aggregate {
+        sum {
+          quantity
+        }
+      }
+    }
+  }
+}

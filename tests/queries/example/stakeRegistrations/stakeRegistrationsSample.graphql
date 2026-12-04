@@ -2,7 +2,7 @@ query stakeRegistrationsSample (
     $limit: Int!
     $where: StakeRegistration_bool_exp
 ) {
-    stakeRegistrations (limit: $limit, where: $where) {
+    stakeRegistrations (limit: $limit, where: $where, order_by: [{ address: asc }, { transaction: { hash: asc } }]) {
         address
         transaction {
             hash

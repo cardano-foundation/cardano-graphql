@@ -1,0 +1,52 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: committeeMembers. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "committeeMembers": [
+        {
+          "committee": {
+            "quorum_denominator": "50",
+            "quorum_numerator": "33"
+          },
+          "committeeHash": {
+            "has_script": false,
+            "raw": "379569411996ae5b16fc5d79ec08cd9cbe420e7a73456c8dc6c13367"
+          },
+          "expiration_epoch": 200
+        },
+        {
+          "committee": {
+            "quorum_denominator": "3",
+            "quorum_numerator": "2"
+          },
+          "committeeHash": {
+            "has_script": true,
+            "raw": "5a71f17f4ce4c1c0be053575d717ade6ad8a1d5453d02a65ce40d4b1"
+          },
+          "expiration_epoch": 229
+        },
+        {
+          "committee": {
+            "quorum_denominator": "3",
+            "quorum_numerator": "2"
+          },
+          "committeeHash": {
+            "has_script": true,
+            "raw": "5098dfd0deba725fadd692198fc33ee959fbe7e6edf1b5a695e06e61"
+          },
+          "expiration_epoch": 229
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/committeeMembers.graphql",
+  "test_name": "cmp_committeeMembers_preprod",
+  "variables": {
+    "limit": 3,
+    "maxEpoch": 250
+  }
+}

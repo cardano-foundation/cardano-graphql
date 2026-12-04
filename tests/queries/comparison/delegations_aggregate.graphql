@@ -1,0 +1,11 @@
+query delegations_aggregateComparison(
+  $maxBlock: Int
+) {
+  delegations_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

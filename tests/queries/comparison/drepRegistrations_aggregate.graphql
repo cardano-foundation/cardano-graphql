@@ -1,0 +1,11 @@
+query drepRegistrations_aggregateComparison(
+  $maxBlock: Int
+) {
+  drepRegistrations_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

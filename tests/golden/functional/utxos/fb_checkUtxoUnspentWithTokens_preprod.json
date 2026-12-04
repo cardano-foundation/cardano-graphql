@@ -1,0 +1,34 @@
+{
+  "anchor_block": null,
+  "description": "UTxO spentness check returning a NON-EMPTY multi-asset output. Replaces the earlier empty-response spent-case golden. Output 75050703d6ba...#1 sits at a dormant script address and has been unspent since block 410153.",
+  "expected": {
+    "data": {
+      "utxos": [
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "index": 1,
+          "tokens": [
+            {
+              "asset": {
+                "assetName": "",
+                "policyId": "5438685412dc5686b7298b208f4acf5a3c0c071fbf57494273522322"
+              },
+              "quantity": "1"
+            }
+          ],
+          "txHash": "75050703d6ba4219d2e5598f4c0fd165be01b339bd3b4e0b8a6d894348d7a999",
+          "value": "1500000"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/checkUtxoUnspent.graphql",
+  "test_name": "fb_checkUtxoUnspentWithTokens_preprod",
+  "variables": {
+    "index": 1,
+    "txHash": "75050703d6ba4219d2e5598f4c0fd165be01b339bd3b4e0b8a6d894348d7a999"
+  }
+}

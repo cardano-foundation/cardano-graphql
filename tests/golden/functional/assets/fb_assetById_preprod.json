@@ -1,0 +1,26 @@
+{
+  "anchor_block": null,
+  "description": "Single asset lookup by assetId (CIP-26 registry fields).",
+  "expected": {
+    "data": {
+      "assets": [
+        {
+          "assetId": "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc056594649",
+          "assetName": "56594649",
+          "decimals": 6,
+          "fingerprint": "asset1fdh56sslz3k6k00syzl0x9hcc73flgtplx2cez",
+          "name": "VYFI",
+          "policyId": "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc0"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/assetById.graphql",
+  "test_name": "fb_assetById_preprod",
+  "variables": {
+    "assetId": "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc056594649"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: transactions. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "transactions": [
+        {
+          "block": {
+            "epochNo": 103,
+            "fees": "3223414",
+            "forgedAt": "2023-10-30T14:27:03Z",
+            "hash": "1008a7c73f084c845abdfd01cd4df2afaeb0ab38c4589fc3e5451c5be7048244",
+            "number": 1538831,
+            "opCert": "b3c2f1101c25a5482f3c19410f4afabd76620dec70db91f45e5769748d79f116"
+          },
+          "blockIndex": 3,
+          "deposit": "0",
+          "fee": "574518",
+          "hash": "0000006994e4dcc97c335bd52f7459e6409f6291fea38d08c8ae015cccd029d4",
+          "includedAt": "2023-10-30T14:27:03Z",
+          "invalidBefore": "42992791",
+          "invalidHereafter": "42992991",
+          "scriptSize": 0,
+          "size": 1417,
+          "totalOutput": "612473770",
+          "validContract": true
+        },
+        {
+          "block": {
+            "epochNo": 33,
+            "fees": "989421",
+            "forgedAt": "2022-11-15T19:12:55Z",
+            "hash": "92cf936d6d2f589d8dfafe7ae78d655c269c7fdc922b275acf627e293891a25d",
+            "number": 280351,
+            "opCert": "e947674a4b27747fbdb5512190d79643e013cbb2ffc9346b49bd65e093cadd73"
+          },
+          "blockIndex": 0,
+          "deposit": "0",
+          "fee": "488783",
+          "hash": "000001e96eebacd1e7facbc1d31cf646319abcd6bab026839df85b8e1e1ea372",
+          "includedAt": "2022-11-15T19:12:55Z",
+          "invalidBefore": "12855144",
+          "invalidHereafter": "12867144",
+          "scriptSize": 3797,
+          "size": 4638,
+          "totalOutput": "9457460431",
+          "validContract": true
+        },
+        {
+          "block": {
+            "epochNo": 210,
+            "fees": "2441359",
+            "forgedAt": "2025-04-18T14:54:04Z",
+            "hash": "eeb1af787ab52b4a4ac470530eb44c7335b2c35cfeb905dafcdd08cfd9498dcc",
+            "number": 3391617,
+            "opCert": "c594d1342caf08c36541042dd685baf444456676f909c19dfae1796934c9db2a"
+          },
+          "blockIndex": 2,
+          "deposit": "0",
+          "fee": "485642",
+          "hash": "00000369cb4ef5c64318351470d3767bcd11b528cddd464e5e34123291b202c9",
+          "includedAt": "2025-04-18T14:54:04Z",
+          "invalidBefore": "89304824",
+          "invalidHereafter": "89304944",
+          "scriptSize": 0,
+          "size": 679,
+          "totalOutput": "8794986535",
+          "validContract": true
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/transactions.graphql",
+  "test_name": "cmp_transactions_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

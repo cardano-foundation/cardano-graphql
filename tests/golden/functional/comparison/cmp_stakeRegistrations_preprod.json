@@ -1,0 +1,52 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: stakeRegistrations. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "stakeRegistrations": [
+        {
+          "address": "stake_test17p00jjsul2dej4da28sh56fdae7m4mxpnjwampk8wef2sus6x5kve",
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "4000000",
+            "fee": "178393",
+            "hash": "de260eaf6b47c742e29c56ec0a9a03f98a1a8d394e97046203625527cd7d33c8",
+            "includedAt": "2026-01-08T13:27:52Z",
+            "invalidBefore": null
+          }
+        },
+        {
+          "address": "stake_test17p02xjxngzvej6ud6wtnp87kneaqs7erugq6fagyvzj4zqs9q2we2",
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "2000000",
+            "fee": "233710",
+            "hash": "f6cfce903d77f19e5f56c3f8a74e90f3d14733928ed1d38c17b5e251c96d36a1",
+            "includedAt": "2026-02-06T10:46:34Z",
+            "invalidBefore": null
+          }
+        },
+        {
+          "address": "stake_test17p04s55ps535ye2dvk49v0gsg734mdtnapccgjs5ygpqrsqlmhj46",
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "2000000",
+            "fee": "202481",
+            "hash": "7d1e91fa6ab6ec34396e9127847c921869017cdb5fe17245189d264478ddfd52",
+            "includedAt": "2024-09-17T15:38:37Z",
+            "invalidBefore": null
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/stakeRegistrations.graphql",
+  "test_name": "cmp_stakeRegistrations_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

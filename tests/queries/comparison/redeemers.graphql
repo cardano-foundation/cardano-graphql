@@ -1,0 +1,19 @@
+query redeemersComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  redeemers(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ scriptHash: asc }, { purpose: asc }, { unitMem: asc }, { unitSteps: asc }]
+  ) {
+    datum { bytes hash value }
+    fee
+    index
+    purpose
+    scriptHash
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+    unitMem
+    unitSteps
+  }
+}

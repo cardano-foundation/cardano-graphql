@@ -1,0 +1,15 @@
+query delegationVotesComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  delegationVotes(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ address: asc }]
+  ) {
+    address
+    drep { has_script id raw view }
+    redeemer { fee index purpose scriptHash unitMem unitSteps }
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+  }
+}

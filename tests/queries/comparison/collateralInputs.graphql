@@ -1,0 +1,18 @@
+query collateralInputsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  collateralInputs(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ address: asc }, { sourceTxHash: asc }, { txHash: asc }, { value: asc }]
+  ) {
+    address
+    sourceTransaction { blockIndex deposit fee hash includedAt invalidBefore }
+    sourceTxHash
+    sourceTxIndex
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+    txHash
+    value
+  }
+}

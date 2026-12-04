@@ -1,0 +1,61 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: paymentAddresses. Pinned with atBlock so the balance is historical.",
+  "expected": {
+    "data": {
+      "paymentAddresses": [
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "summary": {
+            "assetBalances": [
+              {
+                "asset": {
+                  "assetId": "ada",
+                  "decimals": null,
+                  "name": "ada"
+                },
+                "quantity": "9000000"
+              },
+              {
+                "asset": {
+                  "assetId": "5438685412dc5686b7298b208f4acf5a3c0c071fbf57494273522322",
+                  "decimals": null,
+                  "name": null
+                },
+                "quantity": "2"
+              },
+              {
+                "asset": {
+                  "assetId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad00",
+                  "decimals": null,
+                  "name": null
+                },
+                "quantity": "2"
+              },
+              {
+                "asset": {
+                  "assetId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad01",
+                  "decimals": null,
+                  "name": null
+                },
+                "quantity": "2"
+              }
+            ],
+            "utxosCount": 6
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/paymentAddresses.graphql",
+  "test_name": "cmp_paymentAddresses_preprod",
+  "variables": {
+    "addresses": [
+      "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl"
+    ],
+    "atBlock": 4500000
+  }
+}

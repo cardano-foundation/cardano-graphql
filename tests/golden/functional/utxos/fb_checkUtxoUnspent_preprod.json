@@ -1,0 +1,26 @@
+{
+  "anchor_block": null,
+  "description": "UTxO spentness check - UNSPENT case. Non-empty result means the output is still unspent. Output 65aebafc1f58...#0 (script address) has been unspent since block 4499994. Volatile by design: if it is ever spent this golden must be re-captured against a new output.",
+  "expected": {
+    "data": {
+      "utxos": [
+        {
+          "address": "addr_test1wqdjlu008nl7nejpnj7da43gltrm2hm3zc6wk5mzfg4rukcysd4ej",
+          "index": 0,
+          "tokens": [],
+          "txHash": "65aebafc1f58283ceb3a4bb228f17b921dc9a176743d8fd2f35670676a9af03e",
+          "value": "2000000"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/checkUtxoUnspent.graphql",
+  "test_name": "fb_checkUtxoUnspent_preprod",
+  "variables": {
+    "index": 0,
+    "txHash": "65aebafc1f58283ceb3a4bb228f17b921dc9a176743d8fd2f35670676a9af03e"
+  }
+}

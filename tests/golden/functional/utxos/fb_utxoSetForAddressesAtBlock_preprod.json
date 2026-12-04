@@ -1,0 +1,159 @@
+{
+  "anchor_block": 4500000,
+  "description": "UTxO set for a dormant script address, bounded to outputs created at or before block 4500000 so newly created UTxOs can never enter the result. All 6 outputs date from blocks 410153-423983 and carry native tokens.",
+  "expected": {
+    "data": {
+      "utxos": [
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "index": 1,
+          "tokens": [
+            {
+              "asset": {
+                "assetName": "",
+                "fingerprint": "asset1z44glzf7a6yggvs06lw7uvspnt9kvyxz8kpfts",
+                "name": null,
+                "policyId": "5438685412dc5686b7298b208f4acf5a3c0c071fbf57494273522322",
+                "ticker": null
+              },
+              "quantity": "1"
+            }
+          ],
+          "transaction": {
+            "block": {
+              "number": 423983
+            }
+          },
+          "txHash": "3abd2e8e11387f705534114e6b71651d4f64039af308c24374fc8eeeb0cb069a",
+          "value": "1500000"
+        },
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "index": 2,
+          "tokens": [
+            {
+              "asset": {
+                "assetName": "01",
+                "fingerprint": "asset1hcn2ncqr04lwt07t9rjz2gws6x7w2qwn2t4j6r",
+                "name": null,
+                "policyId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad",
+                "ticker": null
+              },
+              "quantity": "1"
+            }
+          ],
+          "transaction": {
+            "block": {
+              "number": 423983
+            }
+          },
+          "txHash": "3abd2e8e11387f705534114e6b71651d4f64039af308c24374fc8eeeb0cb069a",
+          "value": "1500000"
+        },
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "index": 3,
+          "tokens": [
+            {
+              "asset": {
+                "assetName": "01",
+                "fingerprint": "asset1hcn2ncqr04lwt07t9rjz2gws6x7w2qwn2t4j6r",
+                "name": null,
+                "policyId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad",
+                "ticker": null
+              },
+              "quantity": "1"
+            }
+          ],
+          "transaction": {
+            "block": {
+              "number": 423983
+            }
+          },
+          "txHash": "3abd2e8e11387f705534114e6b71651d4f64039af308c24374fc8eeeb0cb069a",
+          "value": "1500000"
+        },
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "index": 2,
+          "tokens": [
+            {
+              "asset": {
+                "assetName": "00",
+                "fingerprint": "asset1a5p2cyyurq22exwpaj7ytdnvz279zcankpagca",
+                "name": null,
+                "policyId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad",
+                "ticker": null
+              },
+              "quantity": "1"
+            }
+          ],
+          "transaction": {
+            "block": {
+              "number": 410161
+            }
+          },
+          "txHash": "731f51b5f627cd3f14e76aef5da0ee7aef69a7ccc54241ede3523d3cd6f8c571",
+          "value": "1500000"
+        },
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "index": 3,
+          "tokens": [
+            {
+              "asset": {
+                "assetName": "00",
+                "fingerprint": "asset1a5p2cyyurq22exwpaj7ytdnvz279zcankpagca",
+                "name": null,
+                "policyId": "d50627ac7f0fced40943244aaa2b25b6abeb05a09ad69764280333ad",
+                "ticker": null
+              },
+              "quantity": "1"
+            }
+          ],
+          "transaction": {
+            "block": {
+              "number": 410161
+            }
+          },
+          "txHash": "731f51b5f627cd3f14e76aef5da0ee7aef69a7ccc54241ede3523d3cd6f8c571",
+          "value": "1500000"
+        },
+        {
+          "address": "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl",
+          "index": 1,
+          "tokens": [
+            {
+              "asset": {
+                "assetName": "",
+                "fingerprint": "asset1z44glzf7a6yggvs06lw7uvspnt9kvyxz8kpfts",
+                "name": null,
+                "policyId": "5438685412dc5686b7298b208f4acf5a3c0c071fbf57494273522322",
+                "ticker": null
+              },
+              "quantity": "1"
+            }
+          ],
+          "transaction": {
+            "block": {
+              "number": 410153
+            }
+          },
+          "txHash": "75050703d6ba4219d2e5598f4c0fd165be01b339bd3b4e0b8a6d894348d7a999",
+          "value": "1500000"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/utxoSetForAddressesAtBlock.graphql",
+  "test_name": "fb_utxoSetForAddressesAtBlock_preprod",
+  "variables": {
+    "addresses": [
+      "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl"
+    ],
+    "maxBlock": 4500000
+  }
+}

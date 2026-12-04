@@ -1,0 +1,22 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: delegations_aggregate. Bounded to blocks <= 500,000 / epoch <= 100: a fixed slice of history that does not drift as the chain advances, and ~19x cheaper than bounding at the anchor block (10s vs 207s for transactions_aggregate) which keeps the suite practical to run.",
+  "expected": {
+    "data": {
+      "delegations_aggregate": {
+        "aggregate": {
+          "count": "2581"
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/delegations_aggregate.graphql",
+  "test_name": "cmp_delegations_aggregate_preprod",
+  "timeout_s": 600,
+  "variables": {
+    "maxBlock": 500000
+  }
+}

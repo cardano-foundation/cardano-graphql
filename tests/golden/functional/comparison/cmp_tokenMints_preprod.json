@@ -1,0 +1,76 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: tokenMints. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. order_by now ends in transaction.hash and asset.assetId so the window is tie-free.",
+  "expected": {
+    "data": {
+      "tokenMints": [
+        {
+          "asset": {
+            "assetId": "2271135fffcff12c3279087caac50f7caa71b2a3aa99ce03a65788854672616374696f6e2045737461746520546f6b656e",
+            "assetName": "4672616374696f6e2045737461746520546f6b656e",
+            "decimals": null,
+            "description": null,
+            "fingerprint": "asset16zlf8npu9wr7vtmfyv0uhe5nu6yfdhk5fpsttd",
+            "logo": null
+          },
+          "quantity": "-1000000000000000000",
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "236977",
+            "hash": "1489a8a7966c01564818c6f16a23f3914f029dac58c7d82f954bb928df1d1472",
+            "includedAt": "2024-05-07T23:08:09Z",
+            "invalidBefore": "59440006"
+          }
+        },
+        {
+          "asset": {
+            "assetId": "c2c8c553750390b5010784db9324e5e6039b8c7b122ca7ff1e3b30184672616374696f6e2045737461746520546f6b656e",
+            "assetName": "4672616374696f6e2045737461746520546f6b656e",
+            "decimals": null,
+            "description": null,
+            "fingerprint": "asset1ff0phknuytcq4u38rsltld470x0kzpalyv0nyq",
+            "logo": null
+          },
+          "quantity": "-1000000000000000000",
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "236827",
+            "hash": "66d4007c4f319a47309f235cf554f9928ccece3eeac74d8549e8bf675be4afc7",
+            "includedAt": "2024-05-08T15:53:00Z",
+            "invalidBefore": "59500357"
+          }
+        },
+        {
+          "asset": {
+            "assetId": "9b68cae910958ffebdef4ccbca1adbd68b28f93f8c7db83184f900a54672616374696f6e2045737461746520546f6b656e",
+            "assetName": "4672616374696f6e2045737461746520546f6b656e",
+            "decimals": null,
+            "description": null,
+            "fingerprint": "asset1a5kwctg5lfm6kjtlljs2r343ayy8x9hj0gr5jc",
+            "logo": null
+          },
+          "quantity": "-1000000000000000000",
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "233680",
+            "hash": "d2d261d3cd97eab121d6e317aa6e82750720b092fd36a59813e1896df098c67a",
+            "includedAt": "2024-04-19T17:08:33Z",
+            "invalidBefore": "57863245"
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/tokenMints.graphql",
+  "test_name": "cmp_tokenMints_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

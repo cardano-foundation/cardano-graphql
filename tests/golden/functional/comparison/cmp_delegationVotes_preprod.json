@@ -1,0 +1,73 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: delegationVotes. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "delegationVotes": [
+        {
+          "address": "stake_test17p0z0qeevlqka4eekn9a7u0nrfsrfzcurytswq6qk9tnn9g6x5yc9",
+          "drep": {
+            "has_script": false,
+            "id": 2,
+            "raw": null,
+            "view": "drep_always_abstain"
+          },
+          "redeemer": null,
+          "transaction": {
+            "blockIndex": 2,
+            "deposit": "0",
+            "fee": "200121",
+            "hash": "246a273194fa4e2749cf99d7d9da82f40fd929fa85c36cb0843092ad0ee76647",
+            "includedAt": "2025-09-08T13:22:39Z",
+            "invalidBefore": null
+          }
+        },
+        {
+          "address": "stake_test17p2r5hjk3sjfk72zmd0ur8ekv6xpj9pzpr7e8d2rxxkzlwcj9xpuk",
+          "drep": {
+            "has_script": false,
+            "id": 2,
+            "raw": null,
+            "view": "drep_always_abstain"
+          },
+          "redeemer": null,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "6000000",
+            "fee": "1562637",
+            "hash": "74c5b76994dff9ec204e6ca465132eda3b2f8dd3e0396fff31c9c19d925d17f8",
+            "includedAt": "2025-05-30T15:29:56Z",
+            "invalidBefore": null
+          }
+        },
+        {
+          "address": "stake_test17p39ud2xxx30j4cv28ewwm4et0snkxf507ghtmpa7jws8mcf3yphj",
+          "drep": {
+            "has_script": false,
+            "id": 2,
+            "raw": null,
+            "view": "drep_always_abstain"
+          },
+          "redeemer": null,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "191925",
+            "hash": "fce50f1628e30920ec51d2b395e8210b58b1cec66beac9c06c993c0846d6893a",
+            "includedAt": "2025-12-31T01:18:38Z",
+            "invalidBefore": null
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/delegationVotes.graphql",
+  "test_name": "cmp_delegationVotes_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

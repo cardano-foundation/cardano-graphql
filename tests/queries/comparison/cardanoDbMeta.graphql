@@ -1,0 +1,8 @@
+# db-sync progress metadata. Volatile while syncing; masked in the golden.
+query cardanoDbMetaComparison {
+  cardanoDbMeta {
+    initialized
+    syncPercentage
+    assetSyncPercentage
+  }
+}

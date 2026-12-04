@@ -1,0 +1,20 @@
+query offChainVoteDataComparison(
+  $limit: Int
+) {
+  offChainVoteData(
+    limit: $limit
+    order_by: [{ id: asc }, { hash: asc }, { bytes: asc }, { comment: asc }]
+  ) {
+    bytes
+    comment
+    hash
+    id
+    is_valid
+    json
+    language
+    offChainVoteAuthor { name public_key signature warning witness_algorithm }
+    offChainVoteGovActionData { abstract id motivation rationale title }
+    offChainVoteReference { hash_algorithm hash_digest label uri }
+    warning
+  }
+}

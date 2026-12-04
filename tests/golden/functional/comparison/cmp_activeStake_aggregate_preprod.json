@@ -1,0 +1,25 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: activeStake_aggregate. Bounded to blocks <= 500,000 / epoch <= 100: a fixed slice of history that does not drift as the chain advances, and ~19x cheaper than bounding at the anchor block (10s vs 207s for transactions_aggregate) which keeps the suite practical to run. Values ignored: two preprod instances disagreed on epoch_stake rows for epoch <= 100 (count 255621 vs 255573), so the totals are not portable. Shape only; multi_instance compares live values.",
+  "expected": {
+    "data": {
+      "activeStake_aggregate": {
+        "aggregate": {
+          "sum": {}
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [
+    "data.activeStake_aggregate.aggregate.count",
+    "data.activeStake_aggregate.aggregate.sum.amount"
+  ],
+  "network": "preprod",
+  "query_file": "queries/comparison/activeStake_aggregate.graphql",
+  "test_name": "cmp_activeStake_aggregate_preprod",
+  "timeout_s": 600,
+  "variables": {
+    "maxEpoch": 100
+  }
+}

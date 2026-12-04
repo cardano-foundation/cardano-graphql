@@ -1,0 +1,49 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: committeeRegistration. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "committeeRegistration": [
+        {
+          "transaction": {
+            "blockIndex": 5,
+            "deposit": "0",
+            "fee": "1091657",
+            "hash": "0000e1c07fd21000a8a5aa3626e606ee58fbcb437ed6240eca14521697bdd131",
+            "includedAt": "2024-12-23T17:00:25Z",
+            "size": 15118
+          }
+        },
+        {
+          "transaction": {
+            "blockIndex": 5,
+            "deposit": "0",
+            "fee": "1091657",
+            "hash": "0000e1c07fd21000a8a5aa3626e606ee58fbcb437ed6240eca14521697bdd131",
+            "includedAt": "2024-12-23T17:00:25Z",
+            "size": 15118
+          }
+        },
+        {
+          "transaction": {
+            "blockIndex": 5,
+            "deposit": "0",
+            "fee": "1091657",
+            "hash": "0000e1c07fd21000a8a5aa3626e606ee58fbcb437ed6240eca14521697bdd131",
+            "includedAt": "2024-12-23T17:00:25Z",
+            "size": 15118
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/committeeRegistration.graphql",
+  "test_name": "cmp_committeeRegistration_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

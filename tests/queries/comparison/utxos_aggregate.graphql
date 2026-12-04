@@ -1,0 +1,12 @@
+# UTxO aggregates scan a large table; bounded tightly to keep runtime sane.
+query utxos_aggregateComparison(
+  $maxBlock: Int
+) {
+  utxos_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

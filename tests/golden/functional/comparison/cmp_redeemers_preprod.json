@@ -1,0 +1,91 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: redeemers. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "redeemers": [
+        {
+          "datum": {
+            "bytes": "d87980",
+            "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+            "value": {
+              "constructor": 0,
+              "fields": []
+            }
+          },
+          "fee": "10054",
+          "index": 0,
+          "purpose": "reward",
+          "scriptHash": "00004af62848d3f3f2d9aef26810565c4d6fa5578a4d8d9f1d6ec892",
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "409513",
+            "hash": "96d4bf20dd53af248fce4fb018f17104f4e282a32e751e6f817c9b594848c992",
+            "includedAt": "2025-07-29T16:41:02Z",
+            "invalidBefore": null
+          },
+          "unitMem": "125773",
+          "unitSteps": "38789980"
+        },
+        {
+          "datum": {
+            "bytes": "d87980",
+            "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+            "value": {
+              "constructor": 0,
+              "fields": []
+            }
+          },
+          "fee": "10054",
+          "index": 0,
+          "purpose": "reward",
+          "scriptHash": "00004af62848d3f3f2d9aef26810565c4d6fa5578a4d8d9f1d6ec892",
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "409513",
+            "hash": "445312c5884d52cc3735890e2262908d5f5c946dc1d5df29bc4668364035c8cf",
+            "includedAt": "2025-08-03T12:42:24Z",
+            "invalidBefore": null
+          },
+          "unitMem": "125773",
+          "unitSteps": "38789980"
+        },
+        {
+          "datum": {
+            "bytes": "d87980",
+            "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+            "value": {
+              "constructor": 0,
+              "fields": []
+            }
+          },
+          "fee": "21233",
+          "index": 0,
+          "purpose": "reward",
+          "scriptHash": "00004af62848d3f3f2d9aef26810565c4d6fa5578a4d8d9f1d6ec892",
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "482692",
+            "hash": "b9e8f5bfbf6ce3bc1c7f2209cf3eaddbadc53558bea62e24ec05097ebed19aa9",
+            "includedAt": "2025-08-02T15:50:06Z",
+            "invalidBefore": null
+          },
+          "unitMem": "261645",
+          "unitSteps": "85099596"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/redeemers.graphql",
+  "test_name": "cmp_redeemers_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

@@ -1,0 +1,12 @@
+query blocks_aggregateComparison(
+  $maxBlock: Int
+) {
+  blocks_aggregate(
+    where: { number: { _lte: $maxBlock } }
+  ) {
+    aggregate {
+      count
+      sum { fees size }
+    }
+  }
+}

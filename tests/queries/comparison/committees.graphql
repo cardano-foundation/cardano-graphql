@@ -1,0 +1,11 @@
+query committeesComparison(
+  $limit: Int
+) {
+  committees(
+    limit: $limit
+    order_by: [{ quorum_denominator: asc }]
+  ) {
+    quorum_denominator
+    quorum_numerator
+  }
+}

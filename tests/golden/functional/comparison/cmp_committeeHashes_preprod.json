@@ -1,0 +1,29 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: committeeHashes. Ordered ascending on server-validated sort keys and limited, so the first rows stay fixed as new data appends. raw ignored: new committee hashes sort into the first rows as the chain grows. Shape only.",
+  "expected": {
+    "data": {
+      "committeeHashes": [
+        {
+          "has_script": false
+        },
+        {
+          "has_script": false
+        },
+        {
+          "has_script": false
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [
+    "data.committeeHashes[*].raw"
+  ],
+  "network": "preprod",
+  "query_file": "queries/comparison/committeeHashes.graphql",
+  "test_name": "cmp_committeeHashes_preprod",
+  "variables": {
+    "limit": 3
+  }
+}

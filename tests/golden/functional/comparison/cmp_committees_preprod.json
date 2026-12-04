@@ -1,0 +1,30 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: committees. Ordered ascending on server-validated sort keys and limited, so the first rows stay fixed as new data appends.",
+  "expected": {
+    "data": {
+      "committees": [
+        {
+          "quorum_denominator": "3",
+          "quorum_numerator": "2"
+        },
+        {
+          "quorum_denominator": "3",
+          "quorum_numerator": "2"
+        },
+        {
+          "quorum_denominator": "3",
+          "quorum_numerator": "2"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/committees.graphql",
+  "test_name": "cmp_committees_preprod",
+  "variables": {
+    "limit": 3
+  }
+}
