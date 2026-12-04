@@ -159,7 +159,10 @@ def _parse_samples(text: str) -> dict[str, float]:
 
 def _require_metrics(graphql_url: str) -> httpx.Response:
     resp = _fetch_metrics(graphql_url)
-    if resp.status_code == 404:
+    # Without PROMETHEUS_METRICS the route does not exist; the Apollo server then
+    # treats GET /metrics as a GraphQL GET and answers 400 ("GET query missing."),
+    # while a bare express app would answer 404. Both mean "not served".
+    if resp.status_code in (400, 404):
         _skip_or_fail(
             _flag("EXPECT_PROMETHEUS_METRICS"),
             "/metrics not served (server needs PROMETHEUS_METRICS=true and TRACING=true)",
