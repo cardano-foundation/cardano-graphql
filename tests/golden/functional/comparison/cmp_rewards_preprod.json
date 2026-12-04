@@ -1,6 +1,6 @@
 {
   "anchor_block": 4500000,
-  "description": "Cross-instance comparison: rewards. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "description": "Cross-instance comparison: rewards. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. stakePool resolves to the pool's latest registration, which changes as pools re-register; order_by now has a unique tiebreaker.",
   "expected": {
     "data": {
       "rewards": [
@@ -24,12 +24,8 @@
             "output": "687566635573591323"
           },
           "stakePool": {
-            "fixedCost": "170000000",
             "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
-            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
-            "margin": 0.0069,
-            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
-            "pledge": "220000000000"
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
           },
           "type": "member"
         },
@@ -53,12 +49,8 @@
             "output": "158834052953558"
           },
           "stakePool": {
-            "fixedCost": "170000000",
             "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
-            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
-            "margin": 0.0069,
-            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
-            "pledge": "220000000000"
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
           },
           "type": "member"
         },
@@ -82,12 +74,8 @@
             "output": "226063065274793"
           },
           "stakePool": {
-            "fixedCost": "170000000",
             "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
-            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
-            "margin": 0.0069,
-            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
-            "pledge": "220000000000"
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
           },
           "type": "member"
         }
@@ -95,7 +83,12 @@
     }
   },
   "graphql_errors_allowed": false,
-  "ignore_paths": [],
+  "ignore_paths": [
+    "data.rewards[*].stakePool.margin",
+    "data.rewards[*].stakePool.pledge",
+    "data.rewards[*].stakePool.fixedCost",
+    "data.rewards[*].stakePool.metadataHash"
+  ],
   "network": "preprod",
   "query_file": "queries/comparison/rewards.graphql",
   "test_name": "cmp_rewards_preprod",

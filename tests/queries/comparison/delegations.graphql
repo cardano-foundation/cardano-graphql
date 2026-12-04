@@ -5,7 +5,7 @@ query delegationsComparison(
   delegations(
     limit: $limit
     where: { transaction: { block: { number: { _lte: $maxBlock } } } }
-    order_by: [{ address: asc }]
+    order_by: [{ address: asc }, { transaction: { hash: asc } }]
   ) {
     address
     redeemer { fee index purpose scriptHash unitMem unitSteps }

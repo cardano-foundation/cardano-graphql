@@ -5,7 +5,7 @@ query withdrawalsComparison(
   withdrawals(
     limit: $limit
     where: { transaction: { block: { number: { _lte: $maxBlock } } } }
-    order_by: [{ address: asc }, { amount: asc }]
+    order_by: [{ address: asc }, { amount: asc }, { transaction: { hash: asc } }]
   ) {
     address
     amount

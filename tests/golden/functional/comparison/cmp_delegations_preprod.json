@@ -1,6 +1,6 @@
 {
   "anchor_block": 4500000,
-  "description": "Cross-instance comparison: delegations. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "description": "Cross-instance comparison: delegations. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. stakePool resolves to the pool's latest registration, which changes as pools re-register; order_by now has a unique tiebreaker.",
   "expected": {
     "data": {
       "delegations": [
@@ -15,12 +15,8 @@
             "unitSteps": "130914763"
           },
           "stakePool": {
-            "fixedCost": "500000000",
             "hash": "12946a3fe080dd99af599bfff10a05cd3de19bd38ed85b25dee35dd5",
-            "id": "pool1z22x50lqsrwent6en0llzzs9e577rx7n3mv9kfw7udwa2rf42fa",
-            "margin": 1,
-            "metadataHash": null,
-            "pledge": "100000000000000"
+            "id": "pool1z22x50lqsrwent6en0llzzs9e577rx7n3mv9kfw7udwa2rf42fa"
           },
           "transaction": {
             "blockIndex": 0,
@@ -42,12 +38,8 @@
             "unitSteps": "36816785"
           },
           "stakePool": {
-            "fixedCost": "170000000",
             "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
-            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
-            "margin": 0.0069,
-            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
-            "pledge": "220000000000"
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
           },
           "transaction": {
             "blockIndex": 0,
@@ -69,12 +61,8 @@
             "unitSteps": "7172510"
           },
           "stakePool": {
-            "fixedCost": "340000000",
             "hash": "99ebbcff468e4f00be5246f21de5e2db0e8b38f8bc0a7801c658f8cb",
-            "id": "pool1n84mel6x3e8sp0jjgmepme0zmv8gkw8chs98sqwxtruvkhhcsg8",
-            "margin": 0,
-            "metadataHash": "2738e2233800ab7f82bd2212a9a55f52d4851f9147f161684c63e6655bedb562",
-            "pledge": "9000000000"
+            "id": "pool1n84mel6x3e8sp0jjgmepme0zmv8gkw8chs98sqwxtruvkhhcsg8"
           },
           "transaction": {
             "blockIndex": 3,
@@ -89,7 +77,12 @@
     }
   },
   "graphql_errors_allowed": false,
-  "ignore_paths": [],
+  "ignore_paths": [
+    "data.delegations[*].stakePool.margin",
+    "data.delegations[*].stakePool.pledge",
+    "data.delegations[*].stakePool.fixedCost",
+    "data.delegations[*].stakePool.metadataHash"
+  ],
   "network": "preprod",
   "query_file": "queries/comparison/delegations.graphql",
   "test_name": "cmp_delegations_preprod",

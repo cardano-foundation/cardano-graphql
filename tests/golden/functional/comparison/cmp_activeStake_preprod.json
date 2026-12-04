@@ -1,6 +1,6 @@
 {
   "anchor_block": 4500000,
-  "description": "Cross-instance comparison: activeStake. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "description": "Cross-instance comparison: activeStake. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. registeredWith resolves to the pool's latest registration, which changes as pools re-register.",
   "expected": {
     "data": {
       "activeStake": [
@@ -17,12 +17,8 @@
           },
           "epochNo": 127,
           "registeredWith": {
-            "fixedCost": "170000000",
             "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
-            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
-            "margin": 0.0069,
-            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
-            "pledge": "220000000000"
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
           },
           "stakePoolHash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
           "stakePoolId": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
@@ -40,12 +36,8 @@
           },
           "epochNo": 128,
           "registeredWith": {
-            "fixedCost": "170000000",
             "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
-            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
-            "margin": 0.0069,
-            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
-            "pledge": "220000000000"
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
           },
           "stakePoolHash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
           "stakePoolId": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
@@ -63,12 +55,8 @@
           },
           "epochNo": 129,
           "registeredWith": {
-            "fixedCost": "170000000",
             "hash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
-            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v",
-            "margin": 0.0069,
-            "metadataHash": "f5d13701d87a7a6d2642c194c7517a411ac662bfe63fa1d1c63f7558ed83e7ea",
-            "pledge": "220000000000"
+            "id": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
           },
           "stakePoolHash": "8ffb4c8e648c0662f2a91157c92feaa95f1a3d2728eaea8257b3d8d9",
           "stakePoolId": "pool13la5erny3srx9u4fz9tujtl2490350f89r4w4qjhk0vdjmuv78v"
@@ -77,7 +65,12 @@
     }
   },
   "graphql_errors_allowed": false,
-  "ignore_paths": [],
+  "ignore_paths": [
+    "data.activeStake[*].registeredWith.margin",
+    "data.activeStake[*].registeredWith.pledge",
+    "data.activeStake[*].registeredWith.fixedCost",
+    "data.activeStake[*].registeredWith.metadataHash"
+  ],
   "network": "preprod",
   "query_file": "queries/comparison/activeStake.graphql",
   "test_name": "cmp_activeStake_preprod",

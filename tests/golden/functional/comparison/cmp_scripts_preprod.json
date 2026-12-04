@@ -1,11 +1,10 @@
 {
   "anchor_block": 4500000,
-  "description": "Cross-instance comparison: scripts. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "description": "Cross-instance comparison: scripts. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. order_by now ends in transaction.hash; two scripts in one transaction can still tie, and Script_order_by has no hash key, so the script hash is ignored.",
   "expected": {
     "data": {
       "scripts": [
         {
-          "hash": "186e32faa80a26810392fda6d559c7ed4721a65ce1c9d4ef3e1c87b4",
           "serialisedSize": 6,
           "transaction": {
             "blockIndex": 0,
@@ -18,7 +17,6 @@
           "type": "plutusV3"
         },
         {
-          "hash": "914d97d63e2b7113465739faddd82362b1deaeedbcc4d01016c35c6e",
           "serialisedSize": 6,
           "transaction": {
             "blockIndex": 2,
@@ -31,7 +29,6 @@
           "type": "plutusV3"
         },
         {
-          "hash": "789824bb4bcdc53d96c9114a9aec50149eb0ec7198d292c172556ec1",
           "serialisedSize": 7,
           "transaction": {
             "blockIndex": 0,
@@ -47,7 +44,9 @@
     }
   },
   "graphql_errors_allowed": false,
-  "ignore_paths": [],
+  "ignore_paths": [
+    "data.scripts[*].hash"
+  ],
   "network": "preprod",
   "query_file": "queries/comparison/scripts.graphql",
   "test_name": "cmp_scripts_preprod",

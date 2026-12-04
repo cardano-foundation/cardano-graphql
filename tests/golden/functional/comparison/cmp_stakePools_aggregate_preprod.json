@@ -1,21 +1,21 @@
 {
   "anchor_block": 500000,
-  "description": "Cross-instance comparison: stakePools_aggregate. No time-based bound is possible - StakePool_bool_exp.registrationTransaction crashes the server in 9.0.2 - so this count grows if new pools register on preprod and may need re-capture. Valid for instance-vs-instance comparison at the same tip.",
+  "description": "Cross-instance comparison: stakePools_aggregate. No time-based bound is possible - StakePool_bool_exp.registrationTransaction crashes the server in 9.0.2 - so this count grows if new pools register on preprod and may need re-capture. Valid for instance-vs-instance comparison at the same tip. Values ignored: no time bound is available, so totals grow with the chain. Shape only; multi_instance compares live values.",
   "expected": {
     "data": {
       "stakePools_aggregate": {
         "aggregate": {
-          "count": "681",
-          "sum": {
-            "fixedCost": "256535100000",
-            "pledge": "517285118940686"
-          }
+          "sum": {}
         }
       }
     }
   },
   "graphql_errors_allowed": false,
-  "ignore_paths": [],
+  "ignore_paths": [
+    "data.stakePools_aggregate.aggregate.count",
+    "data.stakePools_aggregate.aggregate.sum.fixedCost",
+    "data.stakePools_aggregate.aggregate.sum.pledge"
+  ],
   "network": "preprod",
   "query_file": "queries/comparison/stakePools_aggregate.graphql",
   "test_name": "cmp_stakePools_aggregate_preprod",

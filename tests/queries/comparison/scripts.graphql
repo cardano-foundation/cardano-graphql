@@ -5,7 +5,7 @@ query scriptsComparison(
   scripts(
     limit: $limit
     where: { transaction: { block: { number: { _lte: $maxBlock } } } }
-    order_by: [{ serialisedSize: asc }, { type: asc }]
+    order_by: [{ serialisedSize: asc }, { type: asc }, { transaction: { hash: asc } }]
   ) {
     hash
     serialisedSize
