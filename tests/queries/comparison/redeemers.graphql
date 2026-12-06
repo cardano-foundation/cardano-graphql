@@ -5,7 +5,7 @@ query redeemersComparison(
   redeemers(
     limit: $limit
     where: { transaction: { block: { number: { _lte: $maxBlock } } } }
-    order_by: [{ scriptHash: asc }, { purpose: asc }, { unitMem: asc }, { unitSteps: asc }]
+    order_by: [{ scriptHash: asc }, { purpose: asc }, { unitMem: asc }, { unitSteps: asc }, { transaction: { hash: asc } }]
   ) {
     datum { bytes hash value }
     fee
