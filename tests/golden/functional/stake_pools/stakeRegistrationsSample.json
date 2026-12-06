@@ -1,37 +1,37 @@
 {
   "anchor_block": null,
-  "description": "First 5 stake registrations historically \u2014 stable ordering by default table ordering not guaranteed; we pin with a where clause on transaction block.",
+  "description": "First 5 stake registrations historically \u2014 stable ordering by default table ordering not guaranteed; we pin with a where clause on transaction block. order_by (address, transaction.hash) added and the expected rows regenerated on mainnet; the previous query had no order_by, so the limit window depended on physical row order.",
   "expected": {
     "data": {
       "stakeRegistrations": [
         {
-          "address": "stake1uy89kzrdlpaz5rzu8x95r4qnlpqhd3f8mf09edjp73vcs3qhktrtm",
+          "address": "stake1u80028vkqj9wzjmclufl33zewpap7z9ezac5rt8e7smcs6qak03hn",
           "transaction": {
-            "hash": "f3a0835d9359ed79f8301ba61ff263188c180ffd6dfddaba60a7e31b8366c38e"
+            "hash": "10715502c69f9ced36e5412434610ffb90ae97145c0b444dffa5797d40040622"
           }
         },
         {
-          "address": "stake1uxxsa2rlkv728pve3ks7kn7c6v68luagdjgwa0medy6vp9suv96q8",
+          "address": "stake1u8003gtvhcunzzmy85nfnk6kafd8lks2mykfzf0n4hq4qzg9f029u",
           "transaction": {
-            "hash": "46df1a1fae460ff92e614201693512fac1ed207fbf7c0c37acff01edcf4754ad"
+            "hash": "87cb29998eec4df16d7dde0c367a2025b7c28a1e9ce5e96046ff852bcafda26b"
           }
         },
         {
-          "address": "stake1u98nnlkvkk23vtvf9273uq7cph5ww6u2yq2389psuqet90sv4xv9v",
+          "address": "stake1u80058a9nztq6d5sudzynepf63pedvpyr3kzhlxacrcefwqf3ez2y",
           "transaction": {
-            "hash": "af5cc722a027dd49619121f227d16a6b0c5808a398c83be6d6e36836d4ac3fcc"
+            "hash": "a7db66a79a3f05d1385145d9c78299c4e5b5c0939a75c8b242be7bcd2e637380"
           }
         },
         {
-          "address": "stake1uyacuruhne34456jh7vzuc9ly0rqmxanu9z4pzyly06z94gmm4a8a",
+          "address": "stake1u800dzfuggv5gllm950hzjjkhr267fug0r6hw9z7z42qv5s2sg7tv",
           "transaction": {
-            "hash": "91f88c21679fdc95cb0712dc8a755eab20fdf9e919871c3c668515c830572090"
+            "hash": "093acd9a230001e2912815dadc184a260ede37dfb767497ca3022f7b6d2787bc"
           }
         },
         {
-          "address": "stake1uyneeuvwqadjytcfxar0f7w2mxq06079lnzld80vaa8ea6gedt6gz",
+          "address": "stake1u800hdtuslfulzlu2zfern6vjm9vy588f82g4qw9qw5k5cqhzdmmx",
           "transaction": {
-            "hash": "f0024159d124a128db522031c4a3e7b255ee511600afa92ff52b2504702e4e1d"
+            "hash": "035234deb711ca721eda74efa82b1b9f1ea81377e3aed5bc1dd0cc4f264dcab6"
           }
         }
       ]
