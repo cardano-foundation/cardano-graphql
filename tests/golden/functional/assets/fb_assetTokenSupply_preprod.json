@@ -1,0 +1,27 @@
+{
+  "anchor_block": null,
+  "description": "Total minted supply for one asset via tokenMints aggregate.",
+  "expected": {
+    "data": {
+      "assets": [
+        {
+          "tokenMints_aggregate": {
+            "aggregate": {
+              "sum": {
+                "quantity": "666666000000"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/assetTokenSupply.graphql",
+  "test_name": "fb_assetTokenSupply_preprod",
+  "variables": {
+    "assetId": "1f9129d591f82b5d6a764b74f9826d01523b57ed5303d692c5e5683d544245415354"
+  }
+}

@@ -1,0 +1,15 @@
+query drepHashesComparison(
+  $limit: Int
+  $maxId: Int
+) {
+  drepHashes(
+    limit: $limit
+    where: { id: { _lte: $maxId } }
+    order_by: [{ view: asc }, { raw: asc }]
+  ) {
+    has_script
+    id
+    raw
+    view
+  }
+}

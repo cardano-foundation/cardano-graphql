@@ -1,0 +1,34 @@
+query utxoSetForAddressesAtBlock(
+  $addresses: [String]!
+  $maxBlock: Int
+) {
+  utxos(
+    where: {
+      _and: [
+        { address: { _in: $addresses } }
+        { transaction: { block: { number: { _lte: $maxBlock } } } }
+      ]
+    }
+    order_by: [{ txHash: asc }, { index: asc }]
+  ) {
+    address
+    txHash
+    index
+    value
+    transaction {
+      block {
+        number
+      }
+    }
+    tokens {
+      asset {
+        assetName
+        fingerprint
+        name
+        policyId
+        ticker
+      }
+      quantity
+    }
+  }
+}

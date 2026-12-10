@@ -1,0 +1,15 @@
+query delegationsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  delegations(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ address: asc }, { transaction: { hash: asc } }]
+  ) {
+    address
+    redeemer { fee index purpose scriptHash unitMem unitSteps }
+    stakePool { fixedCost hash id margin metadataHash pledge }
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+  }
+}

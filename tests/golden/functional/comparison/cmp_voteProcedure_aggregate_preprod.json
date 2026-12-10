@@ -1,0 +1,22 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: voteProcedure_aggregate. Bounded at block 4,500,000 because Conway governance data does not exist below block 500,000 (count would be 0).",
+  "expected": {
+    "data": {
+      "voteProcedure_aggregate": {
+        "aggregate": {
+          "count": "3244061"
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/voteProcedure_aggregate.graphql",
+  "test_name": "cmp_voteProcedure_aggregate_preprod",
+  "timeout_s": 900,
+  "variables": {
+    "maxBlock": 4500000
+  }
+}

@@ -1,0 +1,12 @@
+query rewards_aggregateComparison(
+  $maxEpoch: Int
+) {
+  rewards_aggregate(
+    where: { earnedIn: { number: { _lte: $maxEpoch } } }
+  ) {
+    aggregate {
+      count
+      sum { amount }
+    }
+  }
+}

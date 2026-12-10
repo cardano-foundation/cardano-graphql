@@ -1,0 +1,12 @@
+query scripts_aggregateComparison(
+  $maxBlock: Int
+) {
+  scripts_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+      sum { serialisedSize }
+    }
+  }
+}

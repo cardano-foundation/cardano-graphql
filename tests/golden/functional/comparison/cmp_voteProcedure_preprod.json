@@ -1,0 +1,127 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: voteProcedure. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "voteProcedure": [
+        {
+          "committee_voter": 8,
+          "drepVoter": null,
+          "drep_voter": null,
+          "govActionProposal": {
+            "deposit": "100000000000",
+            "description": {
+              "tag": "InfoAction"
+            },
+            "expiration": 172,
+            "index": 0,
+            "return_address": "152342",
+            "tx_id": 2743201
+          },
+          "gov_action_proposal_id": 2,
+          "index": 0,
+          "invalid": null,
+          "pool_voter": null,
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "676645",
+            "hash": "48b7ab4a9c5f5d3c1f954c9e1a56dec3d48f1331c1bd8a61759bcc8e17efeb2a",
+            "includedAt": "2024-10-02T15:17:10Z",
+            "invalidBefore": null
+          },
+          "vote": "Yes",
+          "voter_role": "ConstitutionalCommittee",
+          "votingAnchor": {
+            "data_hash": "30d5a8af01f9b08511afd3a70d185b05c9b857dc040e586de11fbd534b767cee",
+            "id": 21,
+            "type": "vote",
+            "url": "https://hornan7.github.io/Vote_Context2.jsonld"
+          },
+          "voting_anchor_id": 21
+        },
+        {
+          "committee_voter": null,
+          "drepVoter": {
+            "has_script": true,
+            "id": 106,
+            "raw": "763ef75661f0cd8c8fa159a79d79bfe8f9a76878bdaaff700598ee0e",
+            "view": "drep1wcl0w4np7rxceraptxne67dlaru6w6rchk407uq9nrhquq6gltn"
+          },
+          "drep_voter": 106,
+          "govActionProposal": {
+            "deposit": "100000000000",
+            "description": {
+              "tag": "InfoAction"
+            },
+            "expiration": 172,
+            "index": 0,
+            "return_address": "152342",
+            "tx_id": 2743201
+          },
+          "gov_action_proposal_id": 2,
+          "index": 0,
+          "invalid": null,
+          "pool_voter": null,
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "212017",
+            "hash": "e239058473ab5ab1f5829b9058a93cbd0daaf72f9252cc16b34925cd87b37d35",
+            "includedAt": "2024-09-06T23:22:48Z",
+            "invalidBefore": null
+          },
+          "vote": "Yes",
+          "voter_role": "DRep",
+          "votingAnchor": null,
+          "voting_anchor_id": null
+        },
+        {
+          "committee_voter": null,
+          "drepVoter": {
+            "has_script": false,
+            "id": 33,
+            "raw": "ed11d1ad4d95806b4443576724a4c5b57b93dc15eca5a3f46d235a9e",
+            "view": "drep1a5gart2djkqxk3zr2anjffx9k4ae8hq4ajj68ardyddfuc8a9x8"
+          },
+          "drep_voter": 33,
+          "govActionProposal": {
+            "deposit": "100000000000",
+            "description": {
+              "tag": "InfoAction"
+            },
+            "expiration": 172,
+            "index": 0,
+            "return_address": "152342",
+            "tx_id": 2743201
+          },
+          "gov_action_proposal_id": 2,
+          "index": 0,
+          "invalid": null,
+          "pool_voter": null,
+          "transaction": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "172893",
+            "hash": "278d887adc913416e6851106e7ce6e89f29aa7531b93d11e1986550e7a128a2f",
+            "includedAt": "2024-10-07T12:40:28Z",
+            "invalidBefore": null
+          },
+          "vote": "Yes",
+          "voter_role": "DRep",
+          "votingAnchor": null,
+          "voting_anchor_id": null
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/voteProcedure.graphql",
+  "test_name": "cmp_voteProcedure_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

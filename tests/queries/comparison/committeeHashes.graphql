@@ -1,0 +1,11 @@
+query committeeHashesComparison(
+  $limit: Int
+) {
+  committeeHashes(
+    limit: $limit
+    order_by: [{ raw: asc }]
+  ) {
+    has_script
+    raw
+  }
+}

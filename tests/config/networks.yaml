@@ -38,11 +38,28 @@ preprod:
   #   cardano-rosetta-java/tests/data-endpoints/network_test_data.yaml
   # (which is Rosetta's authoritative preprod pin set). See the plan file
   # addendum for provenance of each value.
-  test_addresses: {}
+  # Dormant script address: 6 token-bearing UTxOs from blocks 410153-423983,
+  # unchanged since. Used for the block-pinned balance / UTxO-set goldens.
+  test_addresses:
+    light: "addr_test1wr5p69way0hwnjhw8kv3y68shxv00syg7nyx4dg9cjafuwch05rzl"
   test_stake_addresses:
     primary:    "stake_test1uq7jxnqdcs2lxgu2tl2s3zna4hlsm8p0ud82pdr0cszsepqgprukn"
     drep_voter: "stake_test1uql3k2h9kskfma8y53vth7wmptmlw8zxx67cx7c3pwj8sqs6zl0wr"
   test_assets: []
+  # Asset / tx / UTxO pins captured from the synced preprod instance (2026-08-18).
+  # Used by the fb_* goldens and the Locust asset tasks.
+  test_asset_ids:
+    - "146198d2e3f9d5f8b3d337a4990a8dfbea493f1419f6f21fec513dc056594649"   # VYFI  (name+ticker+decimals)
+    - "1f9129d591f82b5d6a764b74f9826d01523b57ed5303d692c5e5683d544245415354" # TestNetELON666
+    - "34250edd1e9836f5378702fbf9416b709bc140e04f668cc3552085184154414441636f696e" # ATADA Coin
+  test_asset_fingerprints:
+    - "asset1fdh56sslz3k6k00syzl0x9hcc73flgtplx2cez"                       # VYFI
+  test_transactions_at_anchor:
+    - "65aebafc1f58283ceb3a4bb228f17b921dc9a176743d8fd2f35670676a9af03e"   # block 4499994
+    - "b1619f5adc94087fd00562975e90035edc69085ed6b14e8bd5d7925319f877fa"   # block 4499994, multi-asset output
+  # Block below the anchor that actually carries transactions + a multi-asset
+  # output (the anchor block itself has transactionsCount = 0).
+  test_block_with_transactions: 4499994
   test_stake_pools:
     - id: "pool1d3gckjrphwytzw2uavgkxskwe08msumzsfj4lxnpcnpks3zjml3"
   test_dreps:

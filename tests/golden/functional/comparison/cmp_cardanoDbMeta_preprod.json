@@ -1,0 +1,20 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: cardanoDbMeta. Inherently volatile; moving fields are masked and the shape is asserted.",
+  "expected": {
+    "data": {
+      "cardanoDbMeta": {
+        "initialized": true
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [
+    "data.cardanoDbMeta.syncPercentage",
+    "data.cardanoDbMeta.assetSyncPercentage"
+  ],
+  "network": "preprod",
+  "query_file": "queries/comparison/cardanoDbMeta.graphql",
+  "test_name": "cmp_cardanoDbMeta_preprod",
+  "variables": {}
+}

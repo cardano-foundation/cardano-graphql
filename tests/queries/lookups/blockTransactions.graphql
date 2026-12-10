@@ -1,0 +1,57 @@
+query blockTransactions(
+  $blockNumber: Int!
+) {
+  blocks(
+    where: { number: { _eq: $blockNumber } }
+    order_by: { number: asc }
+  ) {
+    number
+    forgedAt
+    epochNo
+    slotInEpoch
+    slotNo
+    hash
+    size
+    transactionsCount
+    epoch {
+      number
+    }
+    slotLeader {
+      hash
+    }
+    previousBlock {
+      hash
+      number
+    }
+    transactions(order_by: { hash: asc }) {
+      hash
+      fee
+      size
+      inputs(order_by: { sourceTxHash: asc }) {
+        sourceTxHash
+        sourceTxIndex
+        address
+        value
+        tokens {
+          quantity
+          asset {
+            assetName
+            policyId
+          }
+        }
+      }
+      outputs(order_by: { index: asc }) {
+        index
+        address
+        value
+        tokens {
+          quantity
+          asset {
+            assetName
+            policyId
+          }
+        }
+      }
+    }
+  }
+}

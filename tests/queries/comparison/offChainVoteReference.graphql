@@ -1,0 +1,14 @@
+query offChainVoteReferenceComparison(
+  $limit: Int
+) {
+  offChainVoteReference(
+    limit: $limit
+    order_by: [{ hash_algorithm: asc }, { hash_digest: asc }, { label: asc }, { uri: asc }]
+  ) {
+    hash_algorithm
+    hash_digest
+    label
+    offChainVoteData { bytes comment hash id is_valid json }
+    uri
+  }
+}

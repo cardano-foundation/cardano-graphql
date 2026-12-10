@@ -1,0 +1,13 @@
+query stakeRegistrationsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  stakeRegistrations(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ address: asc }]
+  ) {
+    address
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+  }
+}

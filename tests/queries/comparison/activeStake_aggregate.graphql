@@ -1,0 +1,12 @@
+query activeStake_aggregateComparison(
+  $maxEpoch: Int
+) {
+  activeStake_aggregate(
+    where: { epochNo: { _lte: $maxEpoch } }
+  ) {
+    aggregate {
+      count
+      sum { amount }
+    }
+  }
+}

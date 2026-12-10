@@ -1,0 +1,26 @@
+query checkUtxoUnspent(
+  $txHash: Hash32Hex!
+  $index: Int!
+) {
+  utxos(
+    where: {
+      _and: {
+        transaction: { hash: { _eq: $txHash } }
+        index: { _eq: $index }
+      }
+    }
+    order_by: { index: asc }
+  ) {
+    txHash
+    index
+    address
+    value
+    tokens {
+      asset {
+        assetName
+        policyId
+      }
+      quantity
+    }
+  }
+}

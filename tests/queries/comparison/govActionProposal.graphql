@@ -1,0 +1,22 @@
+query govActionProposalComparison(
+  $limit: Int
+  $maxEpoch: Int
+) {
+  govActionProposal(
+    limit: $limit
+    where: { expiration: { _lte: $maxEpoch } }
+    order_by: [{ index: asc }, { deposit: asc }, { expiration: asc }, { return_address: asc }]
+  ) {
+    PreviousGovAction { deposit description expiration index return_address tx_id }
+    VotingAnchor { data_hash id type url }
+    deposit
+    description
+    expiration
+    index
+    return_address
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+    tx_id
+    type
+    voting_anchor_id
+  }
+}

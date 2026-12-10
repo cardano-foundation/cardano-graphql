@@ -1,0 +1,119 @@
+{
+  "anchor_block": 4499994,
+  "description": "Full block detail with transactions, inputs, outputs and multi-asset tokens. Block 4499994 is the nearest block below the preprod anchor carrying a multi-asset output.",
+  "expected": {
+    "data": {
+      "blocks": [
+        {
+          "epoch": {
+            "number": 275
+          },
+          "epochNo": 275,
+          "forgedAt": "2026-03-11T23:37:40Z",
+          "hash": "846bab6739a1fea2f281088b86f3d7216dacaca5315d7bc48bb47969df59e68b",
+          "number": 4499994,
+          "previousBlock": {
+            "hash": "1cd7f54c3521e3576368288458d85c3b16e38991be9dd63eaac4c3b68ebe2949",
+            "number": 4499993
+          },
+          "size": 11258,
+          "slotInEpoch": "430660",
+          "slotLeader": {
+            "hash": "7facad662e180ce45e5c504957cd1341940c72a708728f7ecfc6e349"
+          },
+          "slotNo": "117589060",
+          "transactions": [
+            {
+              "fee": "182661",
+              "hash": "65aebafc1f58283ceb3a4bb228f17b921dc9a176743d8fd2f35670676a9af03e",
+              "inputs": [
+                {
+                  "address": "addr_test1vqaa479xjtyemfq80mecxnc3arzuc0rjw0xh02lvsc30fsqfrq2ry",
+                  "sourceTxHash": "8a6a561141bb68738b47150f7d70518d84e4f715dc5efde213088c6c0133fdc5",
+                  "sourceTxIndex": 1,
+                  "tokens": [],
+                  "value": "9932335045"
+                }
+              ],
+              "outputs": [
+                {
+                  "address": "addr_test1wqdjlu008nl7nejpnj7da43gltrm2hm3zc6wk5mzfg4rukcysd4ej",
+                  "index": 0,
+                  "tokens": [],
+                  "value": "2000000"
+                },
+                {
+                  "address": "addr_test1vqaa479xjtyemfq80mecxnc3arzuc0rjw0xh02lvsc30fsqfrq2ry",
+                  "index": 1,
+                  "tokens": [],
+                  "value": "9930152384"
+                }
+              ],
+              "size": 418
+            },
+            {
+              "fee": "661393",
+              "hash": "b1619f5adc94087fd00562975e90035edc69085ed6b14e8bd5d7925319f877fa",
+              "inputs": [
+                {
+                  "address": "addr_test1wq7ca6s7jyz7a90zmvvxmmjgpk6h2ufqvnmnrchf02rjqzseyjm67",
+                  "sourceTxHash": "3d30e71f0866b9fd3badddaa4c5f2f944db18fc360055edff8348d2b1e2109b6",
+                  "sourceTxIndex": 0,
+                  "tokens": [
+                    {
+                      "asset": {
+                        "assetName": "4d4d4d",
+                        "policyId": "3d8eea1e9105ee95e2db186dee480db575712064f731e2e97a87200a"
+                      },
+                      "quantity": "1"
+                    }
+                  ],
+                  "value": "2754090"
+                },
+                {
+                  "address": "addr_test1qp809uam6e739309x3smccftezshqhmc5uukcrg03x9ef495kz9m6a4ev0deta3gw7a7kw2dl3z72r9g5nfzxdf65c6q6a62qw",
+                  "sourceTxHash": "c4f6c3123c5c564690a17b22dc8932bf26733b200208df475fa085807728a116",
+                  "sourceTxIndex": 1,
+                  "tokens": [],
+                  "value": "23722939"
+                }
+              ],
+              "outputs": [
+                {
+                  "address": "addr_test1wq7ca6s7jyz7a90zmvvxmmjgpk6h2ufqvnmnrchf02rjqzseyjm67",
+                  "index": 0,
+                  "tokens": [
+                    {
+                      "asset": {
+                        "assetName": "4d4d4d",
+                        "policyId": "3d8eea1e9105ee95e2db186dee480db575712064f731e2e97a87200a"
+                      },
+                      "quantity": "1"
+                    }
+                  ],
+                  "value": "2754090"
+                },
+                {
+                  "address": "addr_test1qp809uam6e739309x3smccftezshqhmc5uukcrg03x9ef495kz9m6a4ev0deta3gw7a7kw2dl3z72r9g5nfzxdf65c6q6a62qw",
+                  "index": 1,
+                  "tokens": [],
+                  "value": "23061546"
+                }
+              ],
+              "size": 10838
+            }
+          ],
+          "transactionsCount": "2"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/lookups/blockTransactions.graphql",
+  "test_name": "fb_blockTransactions_preprod",
+  "variables": {
+    "blockNumber": 4499994
+  }
+}

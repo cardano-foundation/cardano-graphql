@@ -1,0 +1,22 @@
+# CommitteeRegistration exposes only a nested `transaction`, and its only
+# order_by key is the nested Transaction_order_by, so this sorts on
+# transaction.hash rather than a scalar column.
+query committeeRegistrationComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  committeeRegistration(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: { transaction: { hash: asc } }
+  ) {
+    transaction {
+      hash
+      blockIndex
+      deposit
+      fee
+      includedAt
+      size
+    }
+  }
+}

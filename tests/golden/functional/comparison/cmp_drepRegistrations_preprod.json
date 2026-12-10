@@ -1,0 +1,66 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: drepRegistrations. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "drepRegistrations": [
+        {
+          "DRepId": "drep10h3c5kuw6mdgekqwr6xgne3akpm79esfqd7vrdvrw2mjues6ck7",
+          "deposit": "500000000",
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "500000000",
+            "fee": "179581",
+            "hash": "aa5adbdf3d259ecc6e92e0b1dcfbab7c93adadb7390860584d6d6776ec52fdd5",
+            "includedAt": "2025-04-10T11:48:04Z",
+            "invalidBefore": null
+          },
+          "votingAnchor": {
+            "data_hash": "bafef700c0039a2efb056a665b3a8bcd94f8670b88d659f7f3db68340f6f0937",
+            "id": 119,
+            "type": "drep",
+            "url": "https://drep.com/test.json"
+          },
+          "voting_anchor_id": 119
+        },
+        {
+          "DRepId": "drep10mh9frvu4wxmrjn0v6xchq4shsakhhxtajtv9gstd0tpz795f8t",
+          "deposit": "500000000",
+          "transaction": {
+            "blockIndex": 4,
+            "deposit": "500000000",
+            "fee": "182661",
+            "hash": "6d5e6a07fbea45473125ae41d83d8a12b22d264aa1e88541243ae307a34e9111",
+            "includedAt": "2025-05-04T08:20:36Z",
+            "invalidBefore": null
+          },
+          "votingAnchor": null,
+          "voting_anchor_id": null
+        },
+        {
+          "DRepId": "drep10xwu9vqqgjw6rlp3t7cz5mpa3gh6jfq4q5dr2detc7s37eg7l93",
+          "deposit": "500000000",
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "500000000",
+            "fee": "171485",
+            "hash": "30d31eb530ec8a6777761196020ebcfe8a6c118d968faed630575c8792be708d",
+            "includedAt": "2025-02-18T14:20:36Z",
+            "invalidBefore": null
+          },
+          "votingAnchor": null,
+          "voting_anchor_id": null
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/drepRegistrations.graphql",
+  "test_name": "cmp_drepRegistrations_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

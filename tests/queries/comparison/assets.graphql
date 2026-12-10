@@ -1,0 +1,22 @@
+query assetsComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  assets(
+    limit: $limit
+    where: { tokenMints: { transaction: { block: { number: { _lte: $maxBlock } } } } }
+    order_by: [{ assetId: asc }, { name: asc }, { decimals: asc }, { fingerprint: asc }]
+  ) {
+    assetId
+    assetName
+    decimals
+    description
+    fingerprint
+    logo
+    metadataHash
+    name
+    policyId
+    ticker
+    url
+  }
+}

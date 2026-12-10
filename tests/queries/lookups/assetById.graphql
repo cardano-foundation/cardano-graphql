@@ -1,0 +1,15 @@
+query assetById(
+  $assetId: Hex
+) {
+  assets(
+    where: { assetId: { _eq: $assetId } }
+    order_by: { assetId: asc }
+  ) {
+    assetId
+    assetName
+    name
+    decimals
+    fingerprint
+    policyId
+  }
+}

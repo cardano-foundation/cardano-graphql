@@ -1,0 +1,21 @@
+# Address balance pinned with atBlock, so the response is historical and
+# immutable regardless of later activity on the address.
+query paymentAddressesComparison(
+  $addresses: [String!]!
+  $atBlock: Int
+) {
+  paymentAddresses(addresses: $addresses) {
+    address
+    summary(atBlock: $atBlock) {
+      assetBalances {
+        asset {
+          assetId
+          name
+          decimals
+        }
+        quantity
+      }
+      utxosCount
+    }
+  }
+}

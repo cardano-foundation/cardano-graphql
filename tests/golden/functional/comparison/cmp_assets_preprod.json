@@ -1,0 +1,58 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: assets. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N.",
+  "expected": {
+    "data": {
+      "assets": [
+        {
+          "assetId": "0000001c1f5134859ee40556e75834b9929d1b393ab94858a3d27ae0424541434f4e",
+          "assetName": "424541434f4e",
+          "decimals": null,
+          "description": null,
+          "fingerprint": "asset1denjnw8f0qtcqu66wd5xxrv2ycghml6ed0alua",
+          "logo": null,
+          "metadataHash": null,
+          "name": null,
+          "policyId": "0000001c1f5134859ee40556e75834b9929d1b393ab94858a3d27ae0",
+          "ticker": null,
+          "url": null
+        },
+        {
+          "assetId": "0000001c1f5134859ee40556e75834b9929d1b393ab94858a3d27ae0494e4359",
+          "assetName": "494e4359",
+          "decimals": null,
+          "description": null,
+          "fingerprint": "asset1mc79zmej5axlk8sd4lhsetxnjy0zkeyvfp3zmc",
+          "logo": null,
+          "metadataHash": null,
+          "name": null,
+          "policyId": "0000001c1f5134859ee40556e75834b9929d1b393ab94858a3d27ae0",
+          "ticker": null,
+          "url": null
+        },
+        {
+          "assetId": "000156e00164e132b576b87e5ae164ad20c7627e3356fb005e0958b687895164d4e332e30b1b5d38ab1f4c6a5a152c2d71b784be0cc78c3dfdc270a6",
+          "assetName": "87895164d4e332e30b1b5d38ab1f4c6a5a152c2d71b784be0cc78c3dfdc270a6",
+          "decimals": null,
+          "description": null,
+          "fingerprint": "asset1aaaldsgxl3a2drqshyyqan7398f5w46h0kf2kk",
+          "logo": null,
+          "metadataHash": null,
+          "name": null,
+          "policyId": "000156e00164e132b576b87e5ae164ad20c7627e3356fb005e0958b6",
+          "ticker": null,
+          "url": null
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/assets.graphql",
+  "test_name": "cmp_assets_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

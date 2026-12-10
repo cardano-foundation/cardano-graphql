@@ -1,0 +1,79 @@
+{
+  "anchor_block": 4500000,
+  "description": "Cross-instance comparison: withdrawals. The where-bound freezes the candidate set, so the ordered window is fixed for good - ordering alone was not enough, because sorting on a hash/address column lets a newly-added row sort *into* the first N. order_by now ends in transaction.hash so the window is tie-free.",
+  "expected": {
+    "data": {
+      "withdrawals": [
+        {
+          "address": "stake_test17p00jjsul2dej4da28sh56fdae7m4mxpnjwampk8wef2sus6x5kve",
+          "amount": "0",
+          "redeemer": {
+            "fee": "77884",
+            "index": 0,
+            "purpose": "reward",
+            "scriptHash": "5ef94a1cfa9b9955bd51e17a692dee7dbaecc19c9ddd86c77652a872",
+            "unitMem": "945187",
+            "unitSteps": "323809818"
+          },
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "987805",
+            "hash": "1ba6dcb8b5cc588edecc7445a871730ccd54e9161adbe69f50d149550a4796ac",
+            "includedAt": "2026-01-08T13:36:32Z",
+            "invalidBefore": null
+          }
+        },
+        {
+          "address": "stake_test17p00jjsul2dej4da28sh56fdae7m4mxpnjwampk8wef2sus6x5kve",
+          "amount": "0",
+          "redeemer": {
+            "fee": "77884",
+            "index": 0,
+            "purpose": "reward",
+            "scriptHash": "5ef94a1cfa9b9955bd51e17a692dee7dbaecc19c9ddd86c77652a872",
+            "unitMem": "945187",
+            "unitSteps": "323808365"
+          },
+          "transaction": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "998013",
+            "hash": "1d24b7beaaa6d7cecf8d1b844dc310a04c7d1489b129d80a0998d36f4078486e",
+            "includedAt": "2026-01-08T14:14:42Z",
+            "invalidBefore": null
+          }
+        },
+        {
+          "address": "stake_test17p00jjsul2dej4da28sh56fdae7m4mxpnjwampk8wef2sus6x5kve",
+          "amount": "0",
+          "redeemer": {
+            "fee": "74993",
+            "index": 0,
+            "purpose": "reward",
+            "scriptHash": "5ef94a1cfa9b9955bd51e17a692dee7dbaecc19c9ddd86c77652a872",
+            "unitMem": "905871",
+            "unitSteps": "315170946"
+          },
+          "transaction": {
+            "blockIndex": 3,
+            "deposit": "0",
+            "fee": "987931",
+            "hash": "47a718097aabc64171919e9abf9058b4c41cee6c73961adb9ea4be204ba52da4",
+            "includedAt": "2026-01-08T14:13:49Z",
+            "invalidBefore": null
+          }
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/withdrawals.graphql",
+  "test_name": "cmp_withdrawals_preprod",
+  "variables": {
+    "limit": 3,
+    "maxBlock": 4500000
+  }
+}

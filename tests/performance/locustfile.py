@@ -37,6 +37,10 @@ ADDR_HEAVY = ADDRS.get("heavy")
 STAKE_POOL_IDS = [p["id"] for p in (NETWORK.get("test_stake_pools") or [])]
 TX_HASHES = list(NETWORK.get("test_transactions_at_anchor") or [])
 ASSET_IDS = list(NETWORK.get("test_asset_ids") or [])
+ASSET_FINGERPRINTS = list(NETWORK.get("test_asset_fingerprints") or [])
+# Some networks (preprod) have an anchor block with no transactions; fall back
+# to the anchor when no dedicated tx-carrying block is pinned.
+BLOCK_WITH_TXS = NETWORK.get("test_block_with_transactions") or ANCHOR
 
 PROFILE = os.environ.get("LOAD_PROFILE", "full").lower()
 
@@ -134,6 +138,66 @@ class GraphQLUser(HttpUser):
             },
         )
 
+    # ----- Asset lookups -----
+    # Point lookups on indexed columns; cheap, so weighted alongside the other
+    # light reads. Each is a distinct Locust endpoint so baselines gate them
+    # individually.
+
+    @task(8)
+    def asset_by_id(self):
+        if not ASSET_IDS:
+            return
+        q = load_query_text("queries/lookups/assetById.graphql")
+        _graphql(self, "assetById", q, {"assetId": random.choice(ASSET_IDS)})
+
+    @task(4)
+    def asset_by_fingerprint(self):
+        if not ASSET_FINGERPRINTS:
+            return
+        q = load_query_text("queries/lookups/assetByFingerprint.graphql")
+        _graphql(
+            self, "assetByFingerprint", q,
+            {"fingerprint": random.choice(ASSET_FINGERPRINTS)},
+        )
+
+    @task(5)
+    def multiple_assets(self):
+        if not ASSET_IDS:
+            return
+        q = load_query_text("queries/lookups/multipleAssets.graphql")
+        _graphql(self, "multipleAssets", q, {"assetIds": ASSET_IDS})
+
+    @task(4)
+    def asset_token_supply(self):
+        if not ASSET_IDS:
+            return
+        q = load_query_text("queries/lookups/assetTokenSupply.graphql")
+        _graphql(
+            self, "assetTokenSupply", q,
+            {"assetId": random.choice(ASSET_IDS)},
+        )
+
+    @task(3)
+    def multiple_assets_token_supply(self):
+        if not ASSET_IDS:
+            return
+        q = load_query_text("queries/lookups/multipleAssetsTokenSupply.graphql")
+        _graphql(
+            self, "multipleAssetsTokenSupply", q, {"assetIds": ASSET_IDS},
+        )
+
+    @task(6)
+    def check_utxo_unspent(self):
+        # Spentness check on a pinned output. Whether the UTxO is still unspent
+        # does not matter for load purposes — both paths hit the same join.
+        if not TX_HASHES:
+            return
+        q = load_query_text("queries/lookups/checkUtxoUnspent.graphql")
+        _graphql(
+            self, "checkUtxoUnspent", q,
+            {"txHash": random.choice(TX_HASHES), "index": 0},
+        )
+
     # Heavy queries — skipped in the light profile; rare otherwise
     @task(1)
     def transactions_in_block(self):
@@ -141,6 +205,17 @@ class GraphQLUser(HttpUser):
             return
         q = load_query_text("queries/fireblocks/transactionsInBlock.graphql")
         _graphql(self, "transactionsInBlock", q, {"blockNum": ANCHOR})
+
+    @task(1)
+    def block_transactions(self):
+        # Full block expansion: block header + txs + inputs/outputs + tokens.
+        # The most expensive query — heavy profile only.
+        if PROFILE == "light":
+            return
+        q = load_query_text("queries/lookups/blockTransactions.graphql")
+        _graphql(
+            self, "blockTransactions", q, {"blockNumber": BLOCK_WITH_TXS},
+        )
 
     # ----- Address-bucket tasks -----
     # Weighted by realistic traffic mix: cheap wallets dominate, DEX/contract
@@ -186,6 +261,20 @@ class GraphQLUser(HttpUser):
         _graphql(
             self, "utxoSetForAddresses_light", q,
             {"addresses": [ADDR_LIGHT]},
+        )
+
+    @task(3)
+    def utxo_set_at_block(self):
+        # Creation-block-bounded UTxO set: the variant the goldens pin, so the
+        # perf path exercises the same filter shape the correctness tests use.
+        if not ADDR_LIGHT:
+            return
+        q = load_query_text(
+            "queries/lookups/utxoSetForAddressesAtBlock.graphql"
+        )
+        _graphql(
+            self, "utxoSetForAddressesAtBlock", q,
+            {"addresses": [ADDR_LIGHT], "maxBlock": ANCHOR},
         )
 
     @task(1)

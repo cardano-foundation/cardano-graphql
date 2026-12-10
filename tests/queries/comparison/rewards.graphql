@@ -1,0 +1,17 @@
+query rewardsComparison(
+  $limit: Int
+  $maxEpoch: Int
+) {
+  rewards(
+    limit: $limit
+    where: { earnedIn: { number: { _lte: $maxEpoch } } }
+    order_by: [{ address: asc }, { amount: asc }, { type: asc }, { earnedIn: { number: asc } }]
+  ) {
+    address
+    amount
+    earnedIn { blocksCount fees lastBlockTime nonce number output }
+    receivedIn { blocksCount fees lastBlockTime nonce number output }
+    stakePool { fixedCost hash id margin metadataHash pledge }
+    type
+  }
+}

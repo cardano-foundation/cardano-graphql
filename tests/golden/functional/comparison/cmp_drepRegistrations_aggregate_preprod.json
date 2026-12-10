@@ -1,0 +1,22 @@
+{
+  "anchor_block": 500000,
+  "description": "Cross-instance comparison: drepRegistrations_aggregate. Bounded at block 4,500,000 because Conway governance data does not exist below block 500,000 (count would be 0).",
+  "expected": {
+    "data": {
+      "drepRegistrations_aggregate": {
+        "aggregate": {
+          "count": "1915"
+        }
+      }
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/drepRegistrations_aggregate.graphql",
+  "test_name": "cmp_drepRegistrations_aggregate_preprod",
+  "timeout_s": 900,
+  "variables": {
+    "maxBlock": 4500000
+  }
+}

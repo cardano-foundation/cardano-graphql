@@ -1,0 +1,12 @@
+query collateralInputs_aggregateComparison(
+  $maxBlock: Int
+) {
+  collateralInputs_aggregate(
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+  ) {
+    aggregate {
+      count
+      sum { value }
+    }
+  }
+}

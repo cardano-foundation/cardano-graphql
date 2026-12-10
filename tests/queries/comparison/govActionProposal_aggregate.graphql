@@ -1,0 +1,13 @@
+# GovActionProposal_bool_exp.transaction crashes the server in 9.0.2
+# ("Cannot read properties of undefined"), so this bounds on index instead.
+query govActionProposal_aggregateComparison(
+  $maxIndex: Int
+) {
+  govActionProposal_aggregate(
+    where: { index: { _lte: $maxIndex } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

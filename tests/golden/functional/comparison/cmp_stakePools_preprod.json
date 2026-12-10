@@ -1,0 +1,72 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: stakePools. Ordered ascending on server-validated sort keys and limited, so the first rows stay fixed as new data appends.",
+  "expected": {
+    "data": {
+      "stakePools": [
+        {
+          "fixedCost": "340000000",
+          "hash": "7a9e75d2f8afea8ffe2dd55aae9f7bfd172420b67ce126183f5bebab",
+          "id": "pool10208t5hc4l4gll3d64d2a8mml5tjgg9k0nsjvxplt046k7pwkvc",
+          "margin": 0.75,
+          "metadataHash": "d032d1a8e5d2daed61f5d68e5f9472fde564b18b89d1c7def4d4290fcdfad88c",
+          "pledge": "29950000000",
+          "rewardAddress": "stake_test1upw8urwa89h677fdp8dwcu5lsdc0jf0m5gsjf4qvdu09ehqycx365",
+          "updatedIn": {
+            "blockIndex": 0,
+            "deposit": "0",
+            "fee": "194629",
+            "hash": "d89a3a1565bb8fdca1e7c1c96093abcd463e3e4e050a0d038cae176db5939280",
+            "includedAt": "2023-01-10T12:48:54Z",
+            "invalidBefore": null
+          },
+          "url": "https://www.lbcrypt.com/json/LBCT2.json"
+        },
+        {
+          "fixedCost": "345000000",
+          "hash": "7d79b46e7ecfcad9f8fd4e48df8d1476f509ff1f73cd32a773ac9c8a",
+          "id": "pool104umgmn7el9dn78afeydlrg5wm6snlclw0xn9fmn4jwg5j633rt",
+          "margin": 0.15,
+          "metadataHash": "8118b2ce264a64a205becaaeaa9f0f550a4e4fff74171e6064a97d78ba20c43b",
+          "pledge": "100000000",
+          "rewardAddress": "stake_test1uzu7jfsgcr7wrc5jr8pvflq70e8ndhxw8w7v36mmkscnwfg86utf4",
+          "updatedIn": {
+            "blockIndex": 2,
+            "deposit": "500000000",
+            "fee": "196213",
+            "hash": "1f263830c238acc156a3500161c3433b76259ab734e608c1d17c05dd3c2fec26",
+            "includedAt": "2022-12-09T23:37:36Z",
+            "invalidBefore": null
+          },
+          "url": "https://tinyurl.com/3e8s8u3p"
+        },
+        {
+          "fixedCost": "340000000",
+          "hash": "7facad662e180ce45e5c504957cd1341940c72a708728f7ecfc6e349",
+          "id": "pool107k26e3wrqxwghju2py40ngngx2qcu48ppeg7lk0cm35jl2aenx",
+          "margin": 0.1,
+          "metadataHash": "a207f23a6255eeb0b508945e5170b169eb5c3220109d7fa17a7d88d462c8a199",
+          "pledge": "100000000000",
+          "rewardAddress": "stake_test1up97ct2wt8jqlly2cnkhuwc7tvevmjpp7h6ts3rucpksy8c8cnspn",
+          "updatedIn": {
+            "blockIndex": 1,
+            "deposit": "0",
+            "fee": "185697",
+            "hash": "2bb6dacde08dcc4971683b91b4136ef24c3407528583ae0298edc01c959552de",
+            "includedAt": "2023-05-25T21:35:48Z",
+            "invalidBefore": null
+          },
+          "url": "https://apexpool.info/preprod/poolmetadata.json"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/comparison/stakePools.graphql",
+  "test_name": "cmp_stakePools_preprod",
+  "variables": {
+    "limit": 3
+  }
+}

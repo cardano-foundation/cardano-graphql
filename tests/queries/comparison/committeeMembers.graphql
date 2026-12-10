@@ -1,0 +1,14 @@
+query committeeMembersComparison(
+  $limit: Int
+  $maxEpoch: Int
+) {
+  committeeMembers(
+    limit: $limit
+    where: { expiration_epoch: { _lte: $maxEpoch } }
+    order_by: [{ expiration_epoch: asc }]
+  ) {
+    committee { quorum_denominator quorum_numerator }
+    committeeHash { has_script raw }
+    expiration_epoch
+  }
+}

@@ -1,0 +1,11 @@
+query assets_aggregateComparison(
+  $maxBlock: Int
+) {
+  assets_aggregate(
+    where: { tokenMints: { transaction: { block: { number: { _lte: $maxBlock } } } } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

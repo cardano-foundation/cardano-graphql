@@ -1,0 +1,27 @@
+{
+  "anchor_block": null,
+  "description": "Cross-instance comparison: votingAnchor. Ordered ascending on server-validated sort keys and limited, so the first rows stay fixed as new data appends. Row values ignored: anchors sort by url, so new anchors enter the first rows as the chain grows. Shape only.",
+  "expected": {
+    "data": {
+      "votingAnchor": [
+        {},
+        {},
+        {}
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [
+    "data.votingAnchor[*].id",
+    "data.votingAnchor[*].data_hash",
+    "data.votingAnchor[*].type",
+    "data.votingAnchor[*].url",
+    "data.votingAnchor[*].offChainData"
+  ],
+  "network": "preprod",
+  "query_file": "queries/comparison/votingAnchor.graphql",
+  "test_name": "cmp_votingAnchor_preprod",
+  "variables": {
+    "limit": 3
+  }
+}

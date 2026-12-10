@@ -1,0 +1,18 @@
+query stakePoolsComparison(
+  $limit: Int
+) {
+  stakePools(
+    limit: $limit
+    order_by: [{ id: asc }, { hash: asc }, { url: asc }, { fixedCost: asc }]
+  ) {
+    fixedCost
+    hash
+    id
+    margin
+    metadataHash
+    pledge
+    rewardAddress
+    updatedIn { blockIndex deposit fee hash includedAt invalidBefore }
+    url
+  }
+}

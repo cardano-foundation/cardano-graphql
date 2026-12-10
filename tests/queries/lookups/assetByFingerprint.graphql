@@ -1,0 +1,15 @@
+query assetByFingerprint(
+  $fingerprint: String
+) {
+  assets(
+    where: { fingerprint: { _eq: $fingerprint } }
+    order_by: { assetId: asc }
+  ) {
+    assetId
+    assetName
+    name
+    decimals
+    fingerprint
+    policyId
+  }
+}

@@ -1,0 +1,16 @@
+# Chain tip and current epoch. Inherently volatile - the golden masks the
+# moving fields and asserts the response shape.
+query cardanoComparison {
+  cardano {
+    tip {
+      number
+      hash
+      slotNo
+      epochNo
+    }
+    currentEpoch {
+      number
+      startedAt
+    }
+  }
+}

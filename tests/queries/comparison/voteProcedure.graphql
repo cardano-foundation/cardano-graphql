@@ -1,0 +1,24 @@
+query voteProcedureComparison(
+  $limit: Int
+  $maxBlock: Int
+) {
+  voteProcedure(
+    limit: $limit
+    where: { transaction: { block: { number: { _lte: $maxBlock } } } }
+    order_by: [{ index: asc }, { gov_action_proposal_id: asc }, { vote: asc }, { voter_role: asc }]
+  ) {
+    committee_voter
+    drepVoter { has_script id raw view }
+    drep_voter
+    govActionProposal { deposit description expiration index return_address tx_id }
+    gov_action_proposal_id
+    index
+    invalid
+    pool_voter
+    transaction { blockIndex deposit fee hash includedAt invalidBefore }
+    vote
+    voter_role
+    votingAnchor { data_hash id type url }
+    voting_anchor_id
+  }
+}

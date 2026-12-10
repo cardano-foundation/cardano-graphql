@@ -1,0 +1,12 @@
+query transactions_aggregateComparison(
+  $maxBlock: Int
+) {
+  transactions_aggregate(
+    where: { block: { number: { _lte: $maxBlock } } }
+  ) {
+    aggregate {
+      count
+      sum { deposit fee scriptSize size totalOutput }
+    }
+  }
+}
