@@ -106,6 +106,8 @@ RUN git clone https://github.com/intersectmbo/cardano-node.git \
 
 WORKDIR /usr/local/src/cardano-node
 
+ENV LANG=C.UTF-8
+
 RUN bash -c "cabal update"
 RUN bash -c "cabal build cardano-node cardano-cli cardano-submit-api"
 
