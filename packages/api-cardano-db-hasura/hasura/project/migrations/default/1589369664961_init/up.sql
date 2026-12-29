@@ -118,16 +118,39 @@ FROM delegation_vote
 
 CREATE OR REPLACE VIEW "Epoch" AS
 SELECT
-  epoch.fees AS "fees",
-  epoch.out_sum AS "output",
-  epoch.no AS "number",
+  e.fees AS "fees",
+  e.out_sum AS "output",
+  e.no AS "number",
   epoch_param.nonce AS "nonce",
-  epoch.tx_count AS "transactionsCount",
-  epoch.start_time AS "startedAt",
-  epoch.end_time AS "lastBlockTime",
-  epoch.blk_count AS "blocksCount"
-FROM epoch
-  LEFT JOIN epoch_param on epoch.no = epoch_param.epoch_no;
+  e.tx_count AS "transactionsCount",
+  e.start_time AS "startedAt",
+  e.end_time AS "lastBlockTime",
+  e.blk_count AS "blocksCount"
+FROM (
+  SELECT no, out_sum, fees, tx_count, blk_count, start_time, end_time
+  FROM epoch_finalized
+  UNION ALL
+  SELECT unfinished.no, live.*
+  FROM generate_series(
+    (SELECT COALESCE(MAX(no), -1) + 1 FROM epoch_finalized)::bigint,
+    (SELECT MAX(epoch_no) FROM block)::bigint
+  ) AS unfinished(no)
+  CROSS JOIN LATERAL (
+    SELECT
+      COALESCE(SUM(tx.out_sum), 0)::numeric AS out_sum,
+      COALESCE(SUM(tx.fee), 0)::numeric AS fees,
+      COUNT(tx.id) AS tx_count,
+      COUNT(DISTINCT block.id) AS blk_count,
+      MIN(block.time) AS start_time,
+      MAX(block.time) AS end_time
+    FROM block
+      LEFT JOIN tx ON tx.block_id = block.id
+    WHERE block.epoch_no = unfinished.no
+    HAVING COUNT(block.id) > 0
+  ) AS live
+) AS e
+  LEFT JOIN epoch_param ON e.no = epoch_param.epoch_no
+WHERE (SELECT enabled FROM epoch_sync_enabled WHERE singleton);
 
 CREATE OR REPLACE VIEW "Datum" AS
 SELECT
