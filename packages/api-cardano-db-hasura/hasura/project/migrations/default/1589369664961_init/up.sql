@@ -175,7 +175,7 @@ SELECT
   epoch_param.pool_deposit AS "poolDeposit",
   epoch_param.price_mem AS "priceMem",
   epoch_param.price_step AS "priceStep",
-  jsonb_build_object('major', epoch_param.protocol_major, 'minor', epoch_param.protocol_major) AS "protocolVersion",
+  jsonb_build_object('major', epoch_param.protocol_major, 'minor', epoch_param.protocol_minor) AS "protocolVersion",
   epoch_param.monetary_expand_rate AS "rho",
   epoch_param.treasury_growth_rate AS "tau"
 FROM epoch_param

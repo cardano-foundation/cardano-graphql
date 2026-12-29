@@ -678,7 +678,7 @@
             "priceStep": 7.21e-05,
             "protocolVersion": {
               "major": 10,
-              "minor": 10
+              "minor": 0
             },
             "rho": 0.003,
             "tau": 0.2
