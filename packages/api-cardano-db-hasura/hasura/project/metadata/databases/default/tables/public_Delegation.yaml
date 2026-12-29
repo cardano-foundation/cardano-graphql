@@ -40,6 +40,8 @@ select_permissions:
     permission:
       columns:
         - address
+        - stakePoolHash
+        - stakePoolId
       filter: {}
       limit: 2500
       allow_aggregations: true

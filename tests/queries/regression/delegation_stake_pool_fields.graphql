@@ -1,0 +1,39 @@
+query delegationStakePoolFields(
+  $address: StakeAddress!
+  $stakePoolHash: Hash28Hex!
+  $stakePoolId: StakePoolID!
+  $transactionHash: Hash32Hex!
+) {
+  byStakePoolHash: delegations(
+    limit: 5
+    where: {
+      address: { _eq: $address }
+      stakePoolHash: { _eq: $stakePoolHash }
+      transaction: { hash: { _eq: $transactionHash } }
+    }
+  ) {
+    address
+    stakePool {
+      hash
+      id
+    }
+    stakePoolHash
+    stakePoolId
+  }
+  byStakePoolId: delegations(
+    limit: 5
+    where: {
+      address: { _eq: $address }
+      stakePoolId: { _eq: $stakePoolId }
+      transaction: { hash: { _eq: $transactionHash } }
+    }
+  ) {
+    address
+    stakePool {
+      hash
+      id
+    }
+    stakePoolHash
+    stakePoolId
+  }
+}

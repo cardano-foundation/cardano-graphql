@@ -102,9 +102,12 @@ SELECT
   stake_address.view AS "address",
   delegation.redeemer_id AS "redeemerId",
   delegation.tx_id AS "tx_id",
-  pool_hash_id AS "pool_hash_id"
+  pool_hash_id AS "pool_hash_id",
+  pool_hash.hash_raw AS "stakePoolHash",
+  pool_hash.view AS "stakePoolId"
 FROM delegation
-JOIN stake_address on delegation.addr_id = stake_address.id;
+JOIN stake_address on delegation.addr_id = stake_address.id
+LEFT JOIN pool_hash on delegation.pool_hash_id = pool_hash.id;
 
 CREATE OR REPLACE VIEW "DelegationVote" AS
 SELECT

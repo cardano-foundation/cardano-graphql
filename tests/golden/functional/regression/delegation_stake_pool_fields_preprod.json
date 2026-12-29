@@ -1,0 +1,41 @@
+{
+  "anchor_block": null,
+  "description": "Regression for Delegation.stakePoolHash and Delegation.stakePoolId: both were declared in the schema but missing from the Delegation view, so selecting them failed with Cannot return null for non-nullable field. Also filters by each field.",
+  "expected": {
+    "data": {
+      "byStakePoolHash": [
+        {
+          "address": "stake_test1uztg6yppa0t30rslkrneva5c9qju40rhndjnuy356kxw83s6n95nu",
+          "stakePool": {
+            "hash": "a57cbcb8ecdf24f469928da924b5bc6e4cbc3b57859577211a0daf6f",
+            "id": "pool1547tew8vmuj0g6vj3k5jfddudextcw6hsk2hwgg6pkhk7lwphe6"
+          },
+          "stakePoolHash": "a57cbcb8ecdf24f469928da924b5bc6e4cbc3b57859577211a0daf6f",
+          "stakePoolId": "pool1547tew8vmuj0g6vj3k5jfddudextcw6hsk2hwgg6pkhk7lwphe6"
+        }
+      ],
+      "byStakePoolId": [
+        {
+          "address": "stake_test1uztg6yppa0t30rslkrneva5c9qju40rhndjnuy356kxw83s6n95nu",
+          "stakePool": {
+            "hash": "a57cbcb8ecdf24f469928da924b5bc6e4cbc3b57859577211a0daf6f",
+            "id": "pool1547tew8vmuj0g6vj3k5jfddudextcw6hsk2hwgg6pkhk7lwphe6"
+          },
+          "stakePoolHash": "a57cbcb8ecdf24f469928da924b5bc6e4cbc3b57859577211a0daf6f",
+          "stakePoolId": "pool1547tew8vmuj0g6vj3k5jfddudextcw6hsk2hwgg6pkhk7lwphe6"
+        }
+      ]
+    }
+  },
+  "graphql_errors_allowed": false,
+  "ignore_paths": [],
+  "network": "preprod",
+  "query_file": "queries/regression/delegation_stake_pool_fields.graphql",
+  "test_name": "delegation_stake_pool_fields_preprod",
+  "variables": {
+    "address": "stake_test1uztg6yppa0t30rslkrneva5c9qju40rhndjnuy356kxw83s6n95nu",
+    "stakePoolHash": "a57cbcb8ecdf24f469928da924b5bc6e4cbc3b57859577211a0daf6f",
+    "stakePoolId": "pool1547tew8vmuj0g6vj3k5jfddudextcw6hsk2hwgg6pkhk7lwphe6",
+    "transactionHash": "a3d6f2627a56fe7921eeda546abfe164321881d41549b7f2fbf09ea0b718d758"
+  }
+}
