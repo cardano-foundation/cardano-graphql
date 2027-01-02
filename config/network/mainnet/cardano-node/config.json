@@ -17,7 +17,9 @@
     "Snapshots": {
       "NumOfDiskSnapshots": 2,
       "SlotOffset": 0,
-      "SnapshotInterval": 86400
+      "SnapshotInterval": 86400,
+      "MinDelay": 300,
+      "MaxDelay": 3600
     }
   },
   "MaxKnownMajorProtocolVersion": 2,
@@ -100,6 +102,9 @@
     },
     "Net.Mux.Remote": {
       "severity": "Info"
+    },
+    "Net.Mux.Remote.Bearer": {
+      "severity": "Silence"
     },
     "Net.PeerSelection": {
       "severity": "Info"

@@ -1,16 +1,12 @@
-ARG UBUNTU_VERSION=20.04
+ARG NODE_VERSION=24
 
-FROM ubuntu:${UBUNTU_VERSION} AS ubuntu-nodejs
-ARG NODEJS_MAJOR_VERSION=18
-ENV DEBIAN_FRONTEND=nonintercative
-RUN apt-get update && apt-get install curl -y &&\
-  curl --proto '=https' --tlsv1.2 -sSf -L https://deb.nodesource.com/setup_${NODEJS_MAJOR_VERSION}.x | bash - &&\
-  apt-get install nodejs -y
+FROM node:${NODE_VERSION}-bookworm-slim AS nodejs-base
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
+  && rm -rf /var/lib/apt/lists/*
 
-FROM ubuntu-nodejs AS nodejs-builder
-RUN curl --proto '=https' --tlsv1.2 -sSf -L https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - &&\
-  echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list &&\
-  apt-get update && apt-get install gcc g++ make gnupg2 yarn -y
+FROM nodejs-base AS nodejs-builder
+RUN apt-get update && apt-get install -y --no-install-recommends gcc g++ make python3 gnupg2 \
+  && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /app/packages
 WORKDIR /app
 COPY packages-cache packages-cache
@@ -40,7 +36,6 @@ RUN hasura --skip-update-check update-cli --version v2.17.1
 RUN hasura --skip-update-check plugins install cli-ext
 
 FROM nodejs-builder AS dev
-RUN apt-get update && apt-get install yarn -y
 RUN mkdir src
 RUN mkdir /node-ipc
 COPY --from=downloader /usr/local/bin/hasura /usr/local/bin/hasura
@@ -58,7 +53,7 @@ ENV \
 WORKDIR /src
 
 # BACKGROUND
-FROM ubuntu-nodejs AS background
+FROM nodejs-base AS background
 ARG NETWORK=mainnet
 # using local token registry as default
 ARG METADATA_SERVER_URI="http://token-metadata-registry:8091"
@@ -90,7 +85,7 @@ WORKDIR /app/packages/api-cardano-db-hasura/dist
 CMD ["node", "background.js"]
 
 # SERVER
-FROM ubuntu-nodejs AS server
+FROM nodejs-base AS server
 ENV \
   HASURA_GRAPHQL_ENABLE_TELEMETRY=false \
   HASURA_URI="http://hasura:8080" \
