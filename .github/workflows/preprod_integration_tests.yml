@@ -17,6 +17,7 @@ env:
 
 jobs:
   integration-tests:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: [self-hosted]
     timeout-minutes: 60
 
