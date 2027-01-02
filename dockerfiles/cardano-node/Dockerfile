@@ -22,7 +22,7 @@ ARG LMDB_VERSION="ce20108"
 ARG CABAL_VERSION=${CABAL_VERSION:-3.12.1.0}
 ARG GHC_VERSION=${GHC_VERSION:-9.6.7}
 
-ARG CARDANO_NODE_VERSION=${CARDANO_NODE_VERSION:-11.1.3}
+ARG CARDANO_NODE_VERSION=${CARDANO_NODE_VERSION:-11.2.4}
 
 RUN bash -c "ghcup install cabal ${CABAL_VERSION}"
 RUN bash -c "ghcup set cabal ${CABAL_VERSION}"
@@ -105,6 +105,8 @@ RUN git clone https://github.com/intersectmbo/cardano-node.git \
     && ln -s /opt/homebrew/opt/openssl@3/include /usr/local/opt/openssl/include
 
 WORKDIR /usr/local/src/cardano-node
+
+ENV LANG=C.UTF-8
 
 RUN bash -c "cabal update"
 RUN bash -c "cabal build cardano-node cardano-cli cardano-submit-api"
